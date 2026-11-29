@@ -1,5 +1,12 @@
 {
   "title": "GenAI als leermiddel",
   "added": "2026-10-21",
-  "shared": "1cc66e6465f6"
+  "shared": "1cc66e6465f6",
+  "note": "Slide decks/GenAI als leermiddel - theorieslides (NL).md",
+  "tags": [
+    "topic/genai",
+    "topic/learning",
+    "type/meeting",
+    "project/vlt"
+  ]
 }

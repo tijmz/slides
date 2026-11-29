@@ -5,34 +5,132 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Slides</title>
   <style>
-    :root { --bg:#fff; --fg:#1d1d1f; --muted:#6b6b72; --line:#e3e3e8; --accent:#2a5bd7; }
-    @media (prefers-color-scheme: dark) { :root { --bg:#121214; --fg:#ececf0; --muted:#9a9aa3; --line:#2b2b31; --accent:#7ea2ff; } }
+    :root { --bg:#fff; --fg:#1d1d1f; --muted:#6b6b72; --line:#e3e3e8; --accent:#2a5bd7; --on-accent:#fff; }
+    @media (prefers-color-scheme: dark) { :root { --bg:#121214; --fg:#ececf0; --muted:#9a9aa3; --line:#2b2b31; --accent:#7ea2ff; --on-accent:#121214; } }
     * { box-sizing: border-box; }
+    [hidden] { display:none !important; }
     body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.5 system-ui, sans-serif; }
     main { max-width:42rem; margin:0 auto; padding:3rem 16px; }
-    h1 { font-size:1.75rem; margin:0 0 1.5rem; }
+    h1 { font-size:1.75rem; margin:0 0 1.25rem; }
+    h2 { font-size:.85rem; font-weight:600; letter-spacing:.06em; color:var(--muted); margin:2rem 0 .4rem; }
+    #controls { display:none; }
+    .js #controls { display:block; }
+    input[type=search] { width:100%; font:inherit; color:inherit; background:transparent; border:1px solid var(--line); border-radius:8px; padding:.55rem .75rem; margin-bottom:.9rem; }
+    .row { display:flex; align-items:baseline; gap:.75rem; margin-bottom:.45rem; }
+    .row-label { flex:0 0 4.2rem; color:var(--muted); font-size:.85rem; }
+    .chips { display:flex; flex-wrap:wrap; gap:.4rem; }
+    button { font:inherit; font-size:.85rem; color:inherit; background:transparent; border:1px solid var(--line); border-radius:999px; padding:.2rem .75rem; cursor:pointer; }
+    button:hover { border-color:var(--accent); }
+    button[aria-pressed=true] { background:var(--accent); border-color:var(--accent); color:var(--on-accent); }
+    :focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+    .status { display:flex; justify-content:space-between; gap:1rem; margin-top:.9rem; color:var(--muted); font-size:.85rem; }
+    #clear { border:0; padding:0; color:var(--accent); }
     ul { list-style:none; margin:0; padding:0; border-top:1px solid var(--line); }
     li { border-bottom:1px solid var(--line); }
-    a { display:flex; justify-content:space-between; gap:1rem; padding:.9rem 0; color:var(--fg); text-decoration:none; }
-    a:hover span { color:var(--accent); }
+    li a { display:grid; grid-template-columns:1fr auto; column-gap:1rem; padding:.75rem 0; color:var(--fg); text-decoration:none; }
+    li a:hover .title { color:var(--accent); }
     time { color:var(--muted); font-variant-numeric:tabular-nums; white-space:nowrap; }
+    .tags { grid-column:1 / -1; color:var(--muted); font-size:.82rem; }
+    .tags:empty { display:none; }
   </style>
 </head>
 <body>
   <main>
     <h1>Slides</h1>
-    <ul>
-      <li><a href="decks/physics-and-astronomy-genai-in-the-practicals/"><span>Physics and Astronomy - GenAI in the practicals</span><time>2026-11-29</time></a></li>
-      <li><a href="decks/assessment-network/"><span>Assessment Network</span><time>2026-11-27</time></a></li>
-      <li><a href="decks/what-do-bachelor-theses-try-to-assess/"><span>What do bachelor theses try to assess</span><time>2026-11-25</time></a></li>
-      <li><a href="decks/ebe-from-ltos-to-course-learning-objectives/"><span>EBE - From LTOs to course learning objectives</span><time>2026-11-19</time></a></li>
-      <li><a href="decks/icab26-towards-a-vision-on-genai-in-your-curriculum/"><span>ICAB26 - Redesign your curriculum for GenAI</span><time>2026-11-09</time></a></li>
-      <li><a href="decks/borging-toetskwaliteit-op-programmaniveau/"><span>Borging Toetskwaliteit op Programmaniveau</span><time>2026-11-04</time></a></li>
-      <li><a href="decks/utq-ai-and-assessment/"><span>UTQ - AI and Assessment</span><time>2026-11-01</time></a></li>
-      <li><a href="decks/ai-network-update/"><span>AI Network update</span><time>2026-10-27</time></a></li>
-      <li><a href="decks/genai-als-leermiddel/"><span>GenAI als leermiddel</span><time>2026-10-21</time></a></li>
-      <li><a href="decks/aiducation/"><span>AIducation</span><time>2026-10-07</time></a></li>
-    </ul>
+    <div id="controls">
+      <input type="search" id="search" placeholder="Search titles and tags" aria-label="Search presentations">
+      <div class="row" role="group" aria-label="Topic" data-facet="topic"><span class="row-label">Topic</span><div class="chips"><button type="button" data-value="" aria-pressed="true">All</button><button type="button" data-value="genai" aria-pressed="false">GenAI</button><button type="button" data-value="assessment" aria-pressed="false">Assessment</button><button type="button" data-value="curriculum" aria-pressed="false">Curriculum</button><button type="button" data-value="learning" aria-pressed="false">Learning</button></div></div>
+      <div class="row" role="group" aria-label="Type" data-facet="type"><span class="row-label">Type</span><div class="chips"><button type="button" data-value="" aria-pressed="true">All</button><button type="button" data-value="talk" aria-pressed="false">Talk</button><button type="button" data-value="workshop" aria-pressed="false">Workshop</button><button type="button" data-value="meeting" aria-pressed="false">Meeting</button></div></div>
+      <div class="row" role="group" aria-label="Project" data-facet="project"><span class="row-label">Project</span><div class="chips"><button type="button" data-value="" aria-pressed="true">All</button><button type="button" data-value="vlt" aria-pressed="false" title="Visible Learning Trajectories">VLT</button><button type="button" data-value="an" aria-pressed="false" title="Assessment Network">AN</button></div></div>
+      <div class="status"><span id="count" aria-live="polite"></span><button type="button" id="clear" hidden>Clear filters</button></div>
+    </div>
+    <section>
+      <h2>2026</h2>
+      <ul>
+        <li data-topic="genai learning" data-type="workshop" data-project="" data-search="Physics and Astronomy - GenAI in the practicals GenAI  Learning  Workshop"><a href="decks/physics-and-astronomy-genai-in-the-practicals/"><span class="title">Physics and Astronomy - GenAI in the practicals</span><time datetime="2026-11-29">29 Nov</time><span class="tags">GenAI · Learning · Workshop</span></a></li>
+        <li data-topic="assessment" data-type="meeting" data-project="an" data-search="Assessment Network Assessment  Meeting  AN Assessment Network"><a href="decks/assessment-network/"><span class="title">Assessment Network</span><time datetime="2026-11-27">27 Nov</time><span class="tags">Assessment · Meeting · AN</span></a></li>
+        <li data-topic="assessment curriculum" data-type="meeting" data-project="an" data-search="What do bachelor theses try to assess Assessment  Curriculum  Meeting  AN Assessment Network"><a href="decks/what-do-bachelor-theses-try-to-assess/"><span class="title">What do bachelor theses try to assess</span><time datetime="2026-11-25">25 Nov</time><span class="tags">Assessment · Curriculum · Meeting · AN</span></a></li>
+        <li data-topic="genai curriculum" data-type="workshop" data-project="vlt" data-search="EBE - From LTOs to course learning objectives GenAI  Curriculum  Workshop  VLT Visible Learning Trajectories"><a href="decks/ebe-from-ltos-to-course-learning-objectives/"><span class="title">EBE - From LTOs to course learning objectives</span><time datetime="2026-11-19">19 Nov</time><span class="tags">GenAI · Curriculum · Workshop · VLT</span></a></li>
+        <li data-topic="genai curriculum" data-type="workshop" data-project="vlt" data-search="ICAB26 - Redesign your curriculum for GenAI GenAI  Curriculum  Workshop  VLT Visible Learning Trajectories"><a href="decks/icab26-towards-a-vision-on-genai-in-your-curriculum/"><span class="title">ICAB26 - Redesign your curriculum for GenAI</span><time datetime="2026-11-09">9 Nov</time><span class="tags">GenAI · Curriculum · Workshop · VLT</span></a></li>
+        <li data-topic="assessment curriculum" data-type="talk" data-project="" data-search="Borging Toetskwaliteit op Programmaniveau Assessment  Curriculum  Talk"><a href="decks/borging-toetskwaliteit-op-programmaniveau/"><span class="title">Borging Toetskwaliteit op Programmaniveau</span><time datetime="2026-11-04">4 Nov</time><span class="tags">Assessment · Curriculum · Talk</span></a></li>
+        <li data-topic="genai assessment" data-type="workshop" data-project="" data-search="UTQ - AI and Assessment GenAI  Assessment  Workshop"><a href="decks/utq-ai-and-assessment/"><span class="title">UTQ - AI and Assessment</span><time datetime="2026-11-01">1 Nov</time><span class="tags">GenAI · Assessment · Workshop</span></a></li>
+        <li data-topic="genai curriculum" data-type="meeting" data-project="" data-search="AI Network update GenAI  Curriculum  Meeting"><a href="decks/ai-network-update/"><span class="title">AI Network update</span><time datetime="2026-10-27">27 Oct</time><span class="tags">GenAI · Curriculum · Meeting</span></a></li>
+        <li data-topic="genai learning" data-type="meeting" data-project="vlt" data-search="GenAI als leermiddel GenAI  Learning  Meeting  VLT Visible Learning Trajectories"><a href="decks/genai-als-leermiddel/"><span class="title">GenAI als leermiddel</span><time datetime="2026-10-21">21 Oct</time><span class="tags">GenAI · Learning · Meeting · VLT</span></a></li>
+        <li data-topic="genai learning" data-type="talk" data-project="" data-search="AIducation GenAI  Learning  Talk"><a href="decks/aiducation/"><span class="title">AIducation</span><time datetime="2026-10-07">7 Oct</time><span class="tags">GenAI · Learning · Talk</span></a></li>
+      </ul>
+    </section>
+    <p id="empty" hidden>No presentations match these filters.</p>
   </main>
+  <script>
+    (() => {
+      const items = [...document.querySelectorAll('li')];
+      const rows = [...document.querySelectorAll('.row')];
+      const search = document.getElementById('search');
+      const clear = document.getElementById('clear');
+      const fold = (s) => s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '');
+      const state = {};
+
+      // filters live in the URL, e.g. ?topic=assessment&type=workshop, so views can be shared
+      const readUrl = () => {
+        const p = new URLSearchParams(location.search);
+        for (const row of rows) {
+          const want = p.get(row.dataset.facet) || '';
+          const known = [...row.querySelectorAll('button')].some((b) => b.dataset.value === want);
+          state[row.dataset.facet] = known ? want : '';
+        }
+        search.value = p.get('q') || '';
+      };
+
+      const apply = () => {
+        const words = fold(search.value).split(/\s+/).filter(Boolean);
+        let shown = 0;
+        for (const li of items) {
+          const ok =
+            rows.every((row) => {
+              const key = row.dataset.facet;
+              return !state[key] || li.getAttribute('data-' + key).split(' ').includes(state[key]);
+            }) && words.every((w) => fold(li.dataset.search).includes(w));
+          li.hidden = !ok;
+          if (ok) shown++;
+        }
+        for (const row of rows) {
+          for (const b of row.querySelectorAll('button')) {
+            b.setAttribute('aria-pressed', String(b.dataset.value === state[row.dataset.facet]));
+          }
+        }
+        for (const s of document.querySelectorAll('section')) s.hidden = !s.querySelector('li:not([hidden])');
+        const filtered = words.length > 0 || Object.values(state).some(Boolean);
+        document.getElementById('count').textContent =
+          (filtered ? shown + ' of ' + items.length : items.length) + ' presentation' + (items.length === 1 ? '' : 's');
+        document.getElementById('empty').hidden = shown > 0;
+        clear.hidden = !filtered;
+
+        const p = new URLSearchParams();
+        for (const [k, v] of Object.entries(state)) if (v) p.set(k, v);
+        if (search.value.trim()) p.set('q', search.value.trim());
+        history.replaceState(null, '', location.pathname + (p.toString() ? '?' + p : ''));
+      };
+
+      for (const row of rows) {
+        row.addEventListener('click', (e) => {
+          const b = e.target.closest('button');
+          if (!b) return;
+          const key = row.dataset.facet;
+          state[key] = state[key] === b.dataset.value ? '' : b.dataset.value;
+          apply();
+        });
+      }
+      search.addEventListener('input', apply);
+      clear.addEventListener('click', () => {
+        for (const k of Object.keys(state)) state[k] = '';
+        search.value = '';
+        apply();
+      });
+
+      document.documentElement.classList.add('js');
+      readUrl();
+      apply();
+    })();
+  </script>
 </body>
 </html>

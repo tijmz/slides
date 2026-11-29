@@ -1,5 +1,11 @@
 {
   "title": "AIducation",
   "added": "2026-10-07",
-  "shared": "1cc66e6465f6"
+  "shared": "1cc66e6465f6",
+  "note": "Slide decks/AIducation.md",
+  "tags": [
+    "topic/genai",
+    "topic/learning",
+    "type/talk"
+  ]
 }

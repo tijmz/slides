@@ -38,4 +38,28 @@ node scripts/add-deck.mjs --index     # only regenerate index.html
 node scripts/add-deck.mjs --check     # verify structure and references
 ```
 
+## Tags and the landing page
+
+`index.html` is generated with search and filters. Tag a deck in its note's frontmatter:
+
+```yaml
+tags:
+  - slides
+  - topic/assessment    # genai, assessment, curriculum, learning (one or two)
+  - type/workshop       # talk, lecture, workshop, meeting (exactly one)
+  - project/vlt         # optional: vlt, an
+```
+
+The script reads `<vault>/Slide decks/<export name>.md` when adding a deck and stores
+the tags in `deck.json`. Use `--note "path/in/vault.md"` for a note elsewhere. After
+changing only tags, no re-export is needed:
+
+```
+node scripts/add-deck.mjs --retag "<vault folder>"
+```
+
+New tag values go in `scripts/catalog.mjs`; unknown ones are reported and not shown.
+Decks added through `incoming/` have no vault available, so they keep their previous
+tags (new ones stay untagged until a `--retag`).
+
 Hard-reload (Ctrl+F5) after publishing to bypass cached copies.

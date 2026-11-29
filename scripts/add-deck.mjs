@@ -6,6 +6,11 @@
 //   node scripts/add-deck.mjs --index        (only regenerate index.html)
 //   node scripts/add-deck.mjs --check        (verify structure; exit 1 on problems)
 //   node scripts/add-deck.mjs --migrate      (point all decks at the current shared version, prune the rest)
+//   node scripts/add-deck.mjs --retag <vault> (re-read tags from the notes without re-exporting)
+//
+// Tags for the landing page come from the deck's note (see catalog.mjs). The note is looked
+// up as "<vault>/Slide decks/<export name>.md"; pass --note "path/in/vault.md" if it lives
+// elsewhere (remembered in deck.json).
 //
 // An export without dist/ and plugin/ (deck files only) is linked to the current
 // shared version (decks/_shared/CURRENT); a full export with new plugin or theme
@@ -23,6 +28,7 @@ import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { readNoteTags, renderIndex, validateTags } from './catalog.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const decksDir = path.join(root, 'decks');
@@ -57,12 +63,22 @@ function hashParts(exportDir) {
 const slugify = (s) =>
   s.toLowerCase().normalize('NFKD').replace(/[^\w]+/g, '-').replace(/^-+|-+$/g, '');
 
-const escHtml = (s) =>
-  s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-
 function readMeta(deckPath) {
   const f = path.join(deckPath, 'deck.json');
   return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : {};
+}
+
+// Tags from the note if it can be found, otherwise whatever the deck had before.
+function noteTags(slug, vaultRoot, noteRel, previous) {
+  const file = path.join(vaultRoot, noteRel);
+  if (!fs.existsSync(file)) {
+    console.warn(`WARNING   ${slug}: note not found (${noteRel}) - keeping previous tags`);
+    return previous;
+  }
+  const { valid, warnings } = validateTags(readNoteTags(file));
+  for (const w of warnings) console.warn(`WARNING   ${slug}: ${w}`);
+  console.log(`tags      ${slug}: ${valid.join(', ') || '(none)'}`);
+  return { note: noteRel, tags: valid };
 }
 
 function addDeck(exportDir, opts) {
@@ -169,6 +185,12 @@ function addDeck(exportDir, opts) {
     title: opts.title ?? exportMeta.title ?? prevMeta.title ?? (htmlTitle || path.basename(exportDir)),
     added: opts.date ?? prevMeta.added ?? new Date().toISOString().slice(0, 10),
     shared: hash,
+    ...noteTags(
+      slug,
+      path.resolve(exportDir, '..', '..'), // export folders live in <vault>/export/<deck>/
+      opts.note ?? prevMeta.note ?? `Slide decks/${path.basename(exportDir)}.md`,
+      prevMeta.tags ? { note: prevMeta.note, tags: prevMeta.tags } : {},
+    ),
   };
   fs.writeFileSync(path.join(deckPath, 'deck.json'), JSON.stringify(meta, null, 2) + '\n');
 
@@ -202,43 +224,7 @@ function writeIndex() {
     .map((d) => ({ ...d, title: d.title || d.slug, added: d.added || '' }))
     .sort((a, b) => b.added.localeCompare(a.added) || a.title.localeCompare(b.title));
 
-  const items = decks
-    .map(
-      (d) =>
-        `      <li><a href="decks/${encodeURIComponent(d.slug)}/"><span>${escHtml(d.title)}</span><time>${escHtml(d.added)}</time></a></li>`,
-    )
-    .join('\n');
-
-  const html = `<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Slides</title>
-  <style>
-    :root { --bg:#fff; --fg:#1d1d1f; --muted:#6b6b72; --line:#e3e3e8; --accent:#2a5bd7; }
-    @media (prefers-color-scheme: dark) { :root { --bg:#121214; --fg:#ececf0; --muted:#9a9aa3; --line:#2b2b31; --accent:#7ea2ff; } }
-    * { box-sizing: border-box; }
-    body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.5 system-ui, sans-serif; }
-    main { max-width:42rem; margin:0 auto; padding:3rem 16px; }
-    h1 { font-size:1.75rem; margin:0 0 1.5rem; }
-    ul { list-style:none; margin:0; padding:0; border-top:1px solid var(--line); }
-    li { border-bottom:1px solid var(--line); }
-    a { display:flex; justify-content:space-between; gap:1rem; padding:.9rem 0; color:var(--fg); text-decoration:none; }
-    a:hover span { color:var(--accent); }
-    time { color:var(--muted); font-variant-numeric:tabular-nums; white-space:nowrap; }
-  </style>
-</head>
-<body>
-  <main>
-    <h1>Slides</h1>
-    <ul>
-${items}
-    </ul>
-  </main>
-</body>
-</html>
-`;
+  const html = renderIndex(decks);
   fs.writeFileSync(path.join(root, 'index.html'), html);
   console.log(`index     ${decks.length} deck(s) listed`);
 }
@@ -270,6 +256,17 @@ function migrateAll() {
   }
 }
 
+// Refresh every deck's tags from the Obsidian vault.
+function retagAll(vaultRoot) {
+  for (const d of fs.readdirSync(decksDir, { withFileTypes: true })) {
+    if (!d.isDirectory() || d.name === '_shared') continue;
+    const dir = path.join(decksDir, d.name);
+    const meta = readMeta(dir);
+    const found = noteTags(d.name, vaultRoot, meta.note ?? `Slide decks/${meta.title}.md`, {});
+    fs.writeFileSync(path.join(dir, 'deck.json'), JSON.stringify({ ...meta, ...found }, null, 2) + '\n');
+  }
+}
+
 // Verify the repo structure; returns the number of problems found.
 function checkAll() {
   const problems = [];
@@ -287,6 +284,7 @@ function checkAll() {
     for (const part of SHARED_PARTS) {
       if (fs.existsSync(path.join(dir, part))) fail(`has its own ${part}/ - should live in _shared`);
     }
+    for (const w of validateTags(readMeta(dir).tags).warnings) console.warn(`warning   ${d.name}: ${w}`);
     const hash = readMeta(dir).shared;
     if (!hash || !fs.existsSync(path.join(sharedDir, hash))) fail(`deck.json shared version ${hash} does not exist`);
     if (!fs.existsSync(path.join(dir, 'index.html'))) {
@@ -336,6 +334,8 @@ const opt = (flag) => {
 const name = opt('--name');
 const title = opt('--title');
 const date = opt('--date');
+const note = opt('--note');
+const vault = opt('--retag');
 if (date && !/^\d{4}-\d{2}-\d{2}$/.test(date)) {
   console.error('--date must look like YYYY-MM-DD');
   process.exit(1);
@@ -352,12 +352,17 @@ if (args.includes('--migrate')) {
   writeIndex();
   process.exit(checkAll() ? 1 : 0);
 }
+if (vault) {
+  retagAll(path.resolve(vault));
+  writeIndex();
+  process.exit(checkAll() ? 1 : 0);
+}
 if (!indexOnly) {
   if (!exportDir) {
     console.error('usage: node scripts/add-deck.mjs <export-folder> [--name slug] [--title "Title"]');
     process.exit(1);
   }
-  addDeck(path.resolve(exportDir), { name, title, date });
+  addDeck(path.resolve(exportDir), { name, title, date, note });
   pruneShared();
 }
 writeIndex();

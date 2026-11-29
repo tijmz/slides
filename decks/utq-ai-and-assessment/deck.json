@@ -1,5 +1,11 @@
 {
   "title": "UTQ - AI and Assessment",
   "added": "2026-11-01",
-  "shared": "1cc66e6465f6"
+  "shared": "1cc66e6465f6",
+  "note": "Slide decks/UTQ - AI and Assessment.md",
+  "tags": [
+    "topic/genai",
+    "topic/assessment",
+    "type/workshop"
+  ]
 }

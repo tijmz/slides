@@ -1,5 +1,12 @@
 {
   "title": "EBE - From LTOs to course learning objectives",
   "added": "2026-11-19",
-  "shared": "1cc66e6465f6"
+  "shared": "1cc66e6465f6",
+  "note": "Slide decks/EBE - From LTOs to course learning objectives.md",
+  "tags": [
+    "topic/genai",
+    "topic/curriculum",
+    "type/workshop",
+    "project/vlt"
+  ]
 }

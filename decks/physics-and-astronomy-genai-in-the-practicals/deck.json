@@ -1,5 +1,11 @@
 {
   "title": "Physics and Astronomy - GenAI in the practicals",
   "added": "2026-11-29",
-  "shared": "1cc66e6465f6"
+  "shared": "1cc66e6465f6",
+  "note": "Slide decks/Physics and Astronomy - GenAI in the practicals.md",
+  "tags": [
+    "topic/genai",
+    "topic/learning",
+    "type/workshop"
+  ]
 }

@@ -1,5 +1,11 @@
 {
   "title": "Assessment Network",
   "added": "2026-11-27",
-  "shared": "1cc66e6465f6"
+  "shared": "1cc66e6465f6",
+  "note": "Slide decks/Assessment Network.md",
+  "tags": [
+    "topic/assessment",
+    "type/meeting",
+    "project/an"
+  ]
 }

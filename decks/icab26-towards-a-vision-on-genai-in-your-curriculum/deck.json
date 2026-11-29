@@ -1,5 +1,12 @@
 {
   "title": "ICAB26 - Redesign your curriculum for GenAI",
   "added": "2026-11-09",
-  "shared": "1cc66e6465f6"
+  "shared": "1cc66e6465f6",
+  "note": "Slide decks/ICAB26 - Redesign your curriculum for GenAI.md",
+  "tags": [
+    "topic/genai",
+    "topic/curriculum",
+    "type/workshop",
+    "project/vlt"
+  ]
 }
