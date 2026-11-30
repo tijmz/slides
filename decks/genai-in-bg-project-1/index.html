@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+
+    <title></title>
+    <link rel="stylesheet" href="../_shared/1cc66e6465f6/dist/reset.css">
+    <link rel="stylesheet" href="../_shared/1cc66e6465f6/dist/reveal.css" />
+    <link rel="stylesheet" href="css/slides-extended.css" />
+    <link rel="stylesheet" href="../_shared/1cc66e6465f6/dist/theme/white.css" id="theme" />
+    <link rel="stylesheet" href="../_shared/1cc66e6465f6/plugin/highlight/zenburn.css" />
+    <link rel="stylesheet" href="../_shared/1cc66e6465f6/plugin/customcontrols/style.css">
+
+
+    <link rel="stylesheet" href="css/tlc-xmas.css" />
+
+    <script defer src="../_shared/1cc66e6465f6/dist/fontawesome/all.min.js"></script>
+
+    <script type="text/javascript">
+        function pageInIframe() {
+            return (window.location !== window.parent.location);
+        }
+
+        let forgetPop = true;
+        function onPopState(event) {
+            if(forgetPop){
+                forgetPop = false;
+            } else if( pageInIframe()) {
+                parent.postMessage(event.target.location.href, "app://obsidian.md");
+            }
+        }
+        window.onpopstate = onPopState;
+        window.onmessage = event => {
+            if(event.data == "reload"){
+                window.document.location.reload();
+            }
+            forgetPop = true;
+        }
+
+        function fitElements() {
+            const itemsToFit = document.getElementsByClassName('fitText');
+            for (const item in itemsToFit) {
+                if (Object.hasOwnProperty.call(itemsToFit, item)) {
+                    const element = itemsToFit[item];
+                    fitElement(element, 1, 1000);
+                    element.classList.remove('fitText');
+                }
+            }
+        }
+
+        function fitElement(element, start, end) {
+
+            let size = (end + start) / 2;
+            element.style.fontSize = `${size}px`;
+
+            if (Math.abs(start - end) < 1) {
+                while (element.scrollHeight > element.offsetHeight) {
+                    size--;
+                    element.style.fontSize = `${size}px`;
+                }
+                return;
+            }
+
+            if (element.scrollHeight > element.offsetHeight) {
+                fitElement(element, start, size);
+            } else {
+                fitElement(element, size, end);
+            }
+        }
+
+        document.onreadystatechange = () => {
+            fitElements();
+            if (document.readyState === 'complete') {
+                if (pageInIframe() && window.location.href.indexOf("?export") != -1){
+                    parent.postMessage(event.target.location.href, "app://obsidian.md");
+                }
+                if (window.location.href.indexOf("print-pdf") != -1){
+                    let stateCheck = setInterval(() => {
+                        clearInterval(stateCheck);
+                        window.print();
+                    }, 250);
+                }
+            }
+        };
+    </script>
+</head>
+
+<body>
+    <div class="reveal">
+        <div class="slides"><section data-separator="?
+---?
+" data-separator-vertical="?
+--?
+" data-separator-notes="note:" data-markdown><script type="text/template"><!-- .slide: class="title-slide title-bar title-stem drop" data-state="vlt-title" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: start; justify-content: center" absolute="true">
+
+<style>
+:root { --r-background-color: #FCFCFB; }
+.reveal-viewport, .reveal .slides { background-color: #FCFCFB; }
+/* Title slide: text left, stemmie right */
+.reveal section.title-stem split { align-items: center !important; flex-wrap: nowrap; }
+.reveal section.title-stem .ts-left h1 { max-width: none; }
+.reveal section.title-stem img { width: 330px !important; max-width: none !important; margin: 0 0 0 -20px !important; display: block; }
+/* Footer: month and year */
+.reveal .slide-number::after { content: "December 2026"; position: absolute; left: 132px; top: 0; white-space: nowrap; color: #6b6b6b; font-size: 18px; }
+/* Evidence cards: click to flip */
+.reveal .ev-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 4px; width: 100%; align-self: stretch; }
+.reveal .ev-toggle { display: none; }
+.reveal .ev-card { display: block; height: 200px; perspective: 900px; cursor: pointer; }
+.reveal .ev-inner { display: block; position: relative; width: 100%; height: 100%; transition: transform .5s; transform-style: preserve-3d; }
+.reveal .ev-toggle:checked + .ev-card .ev-inner { transform: rotateY(180deg); }
+.reveal .ev-face { position: absolute; inset: 0; box-sizing: border-box; padding: 10px 12px; border: 2px solid #d6d9e3; border-radius: 12px; background: #fff; backface-visibility: hidden; -webkit-backface-visibility: hidden; display: flex; flex-direction: column; }
+.reveal .ev-back { transform: rotateY(180deg); background: #f3f1ee; justify-content: center; border-color: #bc0031; }
+.reveal .ev-title { font-weight: 700; font-size: 17px; color: #bc0031; line-height: 1.15; margin-bottom: 6px; }
+.reveal .ev-text { font-size: 14px; line-height: 1.3; color: #1a1a1a; flex: 1; }
+.reveal .ev-text a { color: #bc0031; text-decoration: underline; }
+.reveal .ev-q { font-size: 18px; font-weight: 700; line-height: 1.3; color: #1a1a1a; text-align: left; }
+/* Example from mathematics: smaller callout to leave room for the steps */
+.reveal section.math-slide .callout { font-size: 0.78em; }
+.reveal section.math-slide .ex-steps { margin-top: 6px; }
+/* Example steps: four numbered boxes in a row */
+.reveal .ex-steps { display: flex; gap: 14px; align-self: stretch; width: 100%; margin-top: 22px; }
+.reveal .ex-step { flex: 1; box-sizing: border-box; padding: 12px 14px; border: 2px solid #d6d9e3; border-radius: 12px; background: #fff; font-size: 20px; line-height: 1.3; }
+.reveal .ex-step b { display: block; font-size: 24px; color: #bc0031; margin-bottom: 4px; }
+.reveal .ex-n { float: right; width: 30px; height: 30px; line-height: 30px; text-align: center; border-radius: 50%; background: #bc0031; color: #fff; font-size: 17px; font-weight: 700; }
+/* Validate, guide or control: three columns */
+.reveal .vgc { display: flex; gap: 16px; align-self: stretch; width: 100%; margin-top: 20px; }
+.reveal .vgc-col { flex: 1; box-sizing: border-box; padding: 14px 16px; border: 2px solid #d6d9e3; border-radius: 12px; background: #fff; font-size: 21px; line-height: 1.3; }
+.reveal .vgc-col b { display: block; font-size: 28px; color: #bc0031; margin-bottom: 8px; }
+.reveal .vgc-col ul { margin: 0; padding-left: 1.1em; }
+.reveal .vgc-col li { margin-bottom: 0.5em; }
+/* Two interlinked issues */
+.reveal .issues { display: flex; align-items: stretch; gap: 8px; align-self: stretch; width: 100%; margin-top: 34px; }
+.reveal .issue { flex: 1; box-sizing: border-box; padding: 26px 26px 22px; border: 2px solid #d6d9e3; border-top: 8px solid #bc0031; border-radius: 12px; background: #fff; }
+.reveal .issue { display: flex; flex-direction: column; }
+.reveal .issue .issue-label.issue-bottom { margin-top: auto; padding-top: 16px; }
+.reveal .issue-head { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
+.reveal .issue-icon { display: inline-flex; align-items: center; justify-content: center; width: 64px; height: 64px; border-radius: 50%; background: #bc0031; color: #fff; font-size: 30px; }
+.reveal .issue-icon i { color: #fff; }
+.reveal .issue-title { font-size: 42px; font-weight: 700; color: #1a1a1a; }
+.reveal .issue-label { font-size: 16px; letter-spacing: .06em; text-transform: uppercase; color: #6b6b6b; margin-top: 16px; }
+.reveal .issue p { margin: 4px 0 0; font-size: 26px; line-height: 1.3; }
+.reveal .issue p.issue-answer { font-weight: 700; }
+.reveal .issue-link { flex: none; width: 80px; display: flex; align-items: center; justify-content: center; }
+.reveal .issues-note { margin-top: 40px; padding: 14px 24px; background: #f3f1ee; border-left: 6px solid #bc0031; border-radius: 4px; font-size: 28px; }
+/* Opzet: overzicht van de hele sessie (pauze in het midden), onderdelen gegroepeerd */
+.reveal .ov { position: relative; align-self: stretch; width: 100%; height: 280px; margin: auto 0; }
+.reveal .ov-axis { position: absolute; left: 0; right: 0; top: 48px; height: 22px; border-bottom: 2px solid #d6d9e3; }
+.reveal .ov-axis span { position: absolute; top: 0; transform: translateX(-50%); font-size: 15px; color: #6b6b6b; white-space: nowrap; }
+.reveal .ov-axis span:first-child { transform: none; }
+.reveal .ov-axis span:last-child { transform: translateX(-100%); }
+.reveal .ov-g { position: absolute; top: 82px; box-sizing: border-box; }
+.reveal .ov-name { font-size: 20px; font-weight: 700; line-height: 1.15; padding-right: 4px; min-height: 52px; overflow-wrap: anywhere; }
+.reveal .ov-bar { display: flex; height: 64px; }
+.reveal .ov-seg { box-sizing: border-box; border: 2px solid #fff; border-radius: 8px; color: #fff; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center; min-width: 0; }
+.reveal .ov-seg.pl { background: #3a3a3a; }
+.reveal .ov-seg.ex { background: #742167; }
+.reveal .ov-seg.bf { background: #8a8a8a; }
+.reveal .ov-seg.pz { background: repeating-linear-gradient(135deg, #f1f1f1 0, #f1f1f1 8px, #e3e3e3 8px, #e3e3e3 16px); color: #4a4a4a; border: 2px dashed #b8b8b8; gap: 6px; }
+.reveal .ov-seg.pz i { color: #4a4a4a; font-size: 18px; }
+.reveal .ov-sub { font-size: 17px; line-height: 1.25; color: #6b6b6b; padding: 8px 8px 0 8px; overflow-wrap: anywhere; }
+.reveal .ov-name.nw { white-space: nowrap; overflow: visible; }
+.reveal .ov-sub.pzl { color: #6b6b6b; font-weight: 700; font-size: 16px; white-space: nowrap; padding: 8px 0 0; text-align: center; }
+/* Drie kwesties: three cards */
+.reveal .kw { display: flex; align-items: stretch; gap: 22px; align-self: stretch; width: 100%; margin-top: 40px; }
+.reveal .kw-card { flex: 1; box-sizing: border-box; padding: 22px 22px 28px; border: 2px solid #d6d9e3; border-top: 8px solid #bc0031; border-radius: 12px; background: #fff; display: flex; flex-direction: column; gap: 22px; }
+.reveal .kw-top { display: flex; align-items: center; justify-content: space-between; }
+.reveal .kw-n { width: 46px; height: 46px; line-height: 46px; text-align: center; border-radius: 50%; background: #bc0031; color: #fff; font-size: 24px; font-weight: 700; }
+.reveal .kw-ic { font-size: 40px; color: #bc0031; }
+.reveal .kw-ic i { color: #bc0031; }
+.reveal .kw-q { font-size: 28px; font-weight: 700; line-height: 1.25; color: #1a1a1a; }
+.reveal .kw-q b { color: #bc0031; }
+/* Vakleerdoelen per cluster */
+.reveal .ilo { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px 14px; align-self: stretch; width: 100%; margin-top: 6px; }
+.reveal .ilo-card { box-sizing: border-box; padding: 8px 14px 4px; border: 2px solid #d6d9e3; border-top: 6px solid #bc0031; border-radius: 10px; background: #fff; font-size: 15px; line-height: 1.22; }
+.reveal .ilo-card.big { grid-column: 1 / span 3; }
+.reveal .ilo-card.big ul { column-count: 2; column-gap: 28px; }
+.reveal .ilo-card b { display: block; font-size: 20px; color: #bc0031; margin-bottom: 4px; }
+.reveal .ilo-card ul { margin: 0; padding-left: 1.1em; }
+.reveal .ilo-card li { margin-bottom: 0.4em; break-inside: avoid; }
+.reveal section.ilo-slide > div > p:first-of-type, .reveal section.ilo-slide > p:first-of-type { margin: 0 0 4px; font-size: 22px; }
+/* Fasen van Project 1: cirkel die uitvouwt tot lineair proces (fragment = klik) */
+.reveal .phases { position: relative; align-self: stretch; width: 100%; height: 390px; margin-top: 6px; }
+.reveal .ph-trigger { position: absolute; width: 0; height: 0; }
+.reveal .ph-ring, .reveal .ph-center, .reveal .ph-line { position: absolute; transition: opacity .5s ease; }
+.reveal .ph-ring { left: 0; top: 0; width: 884px; height: 390px; }
+.reveal .ph-center { left: 50%; top: 190px; transform: translate(-50%, -50%); text-align: center; }
+.reveal .ph-center b { display: block; font-size: 40px; color: #bc0031; line-height: 1.1; }
+.reveal .ph-center span { font-size: 20px; color: #6b6b6b; }
+.reveal .ph-line { left: 30px; right: 30px; top: 188px; height: 4px; border-radius: 2px; background: #d6d9e3; opacity: 0; }
+.reveal .ph-line::after { content: ""; position: absolute; right: -4px; top: -8px; border-left: 16px solid #d6d9e3; border-top: 10px solid transparent; border-bottom: 10px solid transparent; }
+.reveal .ph { position: absolute; left: var(--cx); top: var(--cy); width: 0; height: 0; transition: left .9s ease, top .9s ease; }
+.reveal .ph::before { content: ""; position: absolute; left: -9px; top: -9px; width: 18px; height: 18px; box-sizing: border-box; border-radius: 50%; background: #bc0031; border: 3px solid #fff; opacity: 0; transition: opacity .4s ease; }
+.reveal .ph-card { position: absolute; left: 0; top: 0; width: 156px; box-sizing: border-box; padding: 9px 10px 9px; border: 2px solid #d6d9e3; border-radius: 12px; background: #fff; font-size: 15px; line-height: 1.2; text-align: center; transform: translate(-50%, -50%); transition: transform .9s ease; }
+.reveal .ph-card::after { content: ""; position: absolute; left: 50%; width: 2px; height: 30px; margin-left: -1px; background: #bc0031; opacity: 0; transition: opacity .4s ease; }
+.reveal .ph-n { position: absolute; left: -12px; top: -12px; width: 28px; height: 28px; line-height: 28px; border-radius: 50%; background: #bc0031; color: #fff; font-size: 16px; font-weight: 700; text-align: center; }
+/* unfolded state */
+.reveal .ph-trigger.visible ~ .ph { left: var(--lx); top: 190px; transition-delay: calc(var(--i) * 50ms); }
+.reveal .ph-trigger.visible ~ .ph::before { opacity: 1; transition-delay: .7s; }
+.reveal .ph-trigger.visible ~ .ph.up .ph-card { transform: translate(-50%, calc(-100% - 30px)); transition-delay: calc(var(--i) * 50ms); }
+.reveal .ph-trigger.visible ~ .ph.dn .ph-card { transform: translate(-50%, 30px); transition-delay: calc(var(--i) * 50ms); }
+.reveal .ph.up .ph-card::after { top: 100%; }
+.reveal .ph.dn .ph-card::after { bottom: 100%; }
+.reveal .ph-trigger.visible ~ .ph .ph-card::after { opacity: 1; transition-delay: .7s; }
+.reveal .ph-trigger.visible ~ .ph-line { opacity: 1; transition-delay: .6s; }
+.reveal .ph-trigger.visible ~ .ph-ring, .reveal .ph-trigger.visible ~ .ph-center { opacity: 0; }
+/* Waar zit het leren?: oefening naast het lineaire proces */
+.reveal .vsteps-title { font-size: 24px; font-weight: 700; color: #bc0031; margin-bottom: 8px; }
+.reveal .vsteps { position: relative; }
+.reveal .vsteps::before { content: ""; position: absolute; left: 16px; top: 20px; bottom: 20px; width: 4px; border-radius: 2px; background: #d6d9e3; }
+.reveal .vstep { position: relative; display: flex; align-items: center; gap: 14px; min-height: 44px; font-size: 18px; line-height: 1.2; }
+.reveal .vstep b { flex: none; width: 36px; height: 36px; box-sizing: border-box; border: 3px solid #fff; border-radius: 50%; background: #bc0031; color: #fff; font-size: 17px; line-height: 30px; text-align: center; }
+.reveal section.fasen-ex .callout { font-size: 0.8em; }
+.reveal section.fasen-ex split { align-items: flex-start !important; }
+.reveal section.fasen-ex .callout, .reveal section.fasen-ex .vsteps-wrap { margin: 0 !important; align-self: flex-start !important; }
+.reveal section.fasen-ex .vsteps-title { line-height: 1; margin: 0 0 12px; padding-top: 2px; }
+/* Cognitive load en GenAI: interactief model (alleen CSS; schakelaars en keuzeknoppen) */
+.reveal .clt { position: relative; align-self: stretch; width: 100%; margin-top: 4px; font-size: 16px; line-height: 1.25; }
+.reveal .clt-in { display: none; }
+.reveal .clt-ctrl { display: flex; flex-direction: column; gap: 12px; margin-bottom: 34px; }
+.reveal .clt-r { display: flex; align-items: center; gap: 6px; }
+.reveal .clt-r .lbl { font-size: 15px; color: #6b6b6b; margin-right: 4px; min-width: 56px; }
+.reveal .clt-r .lbl.w { min-width: 118px; }
+.reveal .clt label { cursor: pointer; padding: 5px 11px; border: 2px solid #d6d9e3; border-radius: 999px; background: #fff; font-size: 15px; line-height: 1.2; white-space: nowrap; }
+.reveal .clt label.tg::before { content: "+ "; color: #6b6b6b; }
+#clt-c1:checked ~ .clt-ctrl label[for="clt-c1"], #clt-c2:checked ~ .clt-ctrl label[for="clt-c2"], #clt-c3:checked ~ .clt-ctrl label[for="clt-c3"], #clt-c4:checked ~ .clt-ctrl label[for="clt-c4"] { background: #3a3a3a; border-color: #3a3a3a; color: #fff; font-weight: 700; }
+#clt-c1:checked ~ .clt-ctrl label[for="clt-c1"]::before, #clt-c2:checked ~ .clt-ctrl label[for="clt-c2"]::before, #clt-c3:checked ~ .clt-ctrl label[for="clt-c3"]::before, #clt-c4:checked ~ .clt-ctrl label[for="clt-c4"]::before { color: #fff; }
+#clt-v1:checked ~ .clt-ctrl label[for="clt-v1"], #clt-v2:checked ~ .clt-ctrl label[for="clt-v2"] { background: #3a3a3a; border-color: #3a3a3a; color: #fff; font-weight: 700; }
+.reveal .clt-title { font-size: 18px; font-weight: 700; margin: 0 0 4px; }
+.reveal .clt-track { position: relative; display: flex; height: 56px; }
+.reveal .clt-track.ai { height: 40px; background: #f6f6f6; border-radius: 6px; }
+.reveal .clt-track.ai::before { content: var(--aitxt); position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-size: 14px; color: #9a9a9a; }
+.reveal .clt-seg { box-sizing: border-box; height: 100%; display: flex; align-items: center; justify-content: center; overflow: hidden; white-space: nowrap; font-size: 16px; font-weight: 700; border: 0; box-shadow: inset 2px 0 0 #fff, inset -2px 0 0 #fff; border-radius: 6px; transition: width .6s ease; min-width: 0; position: relative; container-type: inline-size; }
+@container (max-width: 76px) { .reveal .clt-seg span { display: none; } }
+.reveal .clt-seg.t { width: var(--t); background: #3a3a3a; color: #fff; }
+.reveal .clt-seg.r { width: var(--r); background: #8a8a8a; color: #fff; }
+.reveal .clt-seg.e { width: var(--e); background: #bc0031; color: #fff; }
+.reveal .clt-seg.f { width: var(--f); color: #6b6b6b; background: #fff; box-shadow: none; }
+.reveal .clt-seg.f::before { content: ""; position: absolute; left: 0; right: 0; top: 0; bottom: 0; box-sizing: border-box; border: 2px dashed #b8b8b8; border-radius: 6px; }
+.reveal .clt-seg.at { width: var(--at); background: repeating-linear-gradient(135deg, #3a3a3a 0, #3a3a3a 6px, #5c5c5c 6px, #5c5c5c 12px); color: #fff; }
+.reveal .clt-seg.ar { width: var(--ar); background: repeating-linear-gradient(135deg, #8a8a8a 0, #8a8a8a 6px, #a8a8a8 6px, #a8a8a8 12px); color: #fff; }
+.reveal .clt-over { position: absolute; left: 83.333%; top: 0; height: 100%; width: var(--o); box-sizing: border-box; border-radius: 0 6px 6px 0; background: repeating-linear-gradient(135deg, rgba(188,0,49,.35) 0, rgba(188,0,49,.35) 6px, rgba(188,0,49,.15) 6px, rgba(188,0,49,.15) 12px); border: 2px solid #bc0031; overflow: hidden; white-space: nowrap; font-size: 13px; font-weight: 700; color: #bc0031; display: flex; align-items: center; justify-content: center; transition: width .6s ease; }
+.reveal .clt-line { position: absolute; left: 83.333%; top: -6px; bottom: -6px; border-left: 3px dashed #1a1a1a; }
+.reveal .clt-line b { position: absolute; right: 6px; top: -16px; font-size: 13px; font-weight: 400; color: #4a4a4a; white-space: nowrap; }
+.reveal .clt-leg { display: flex; gap: 20px; font-size: 15px; color: #4a4a4a; margin: 8px 0 20px; }
+.reveal .clt-leg i { display: inline-block; width: 14px; height: 12px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+.reveal .clt-leg i.t { background: #3a3a3a; } .reveal .clt-leg i.r { background: #8a8a8a; } .reveal .clt-leg i.e { background: #bc0031; } .reveal .clt-leg i.f { border: 2px dashed #b8b8b8; background: #fff; box-sizing: border-box; }
+.reveal .clt-row { display: flex; gap: 24px; margin-top: 24px; }
+.reveal .clt-m { flex: 1; }
+.reveal .clt-mt { font-size: 16px; font-weight: 700; margin-bottom: 3px; display: flex; justify-content: space-between; }
+.reveal .clt-mt::after { content: var(--Ltxt); }
+.reveal .clt-m.p .clt-mt::after { content: var(--Ptxt); }
+.reveal .clt-mb { height: 22px; border-radius: 10px; background: #e9e9e9; overflow: hidden; }
+.reveal .clt-mf { height: 100%; border-radius: 10px; transition: width .6s ease; }
+.reveal .clt-m.l .clt-mf { width: var(--L); background: #3a3a3a; }
+.reveal .clt-m.p .clt-mf { width: var(--P); background: #8a8a8a; }
+.reveal .clt-capt { margin-top: 10px; padding: 7px 14px; background: #f3f1ee; border-left: 5px solid #bc0031; border-radius: 4px; font-size: 16px; min-height: 2.5em; }
+.reveal .clt-capt::before { content: var(--cap); }
+.reveal .clt-note { margin-top: 5px; font-size: 13px; color: #6b6b6b; }
+#clt-c1:not(:checked) ~ #clt-c2:not(:checked) ~ #clt-c3:not(:checked) ~ #clt-c4:not(:checked) ~ #clt-v1:checked ~ .clt-viz { --t:35.00%; --r:15.00%; --e:20.83%; --f:12.50%; --o:0.00%; --at:0.00%; --ar:0.00%; --L:100.0%; --P:100.0%; --Ltxt:"100%"; --Ptxt:"100%"; --aitxt:"niets overgenomen"; --cap:"Uitgangssituatie: de student verwerkt zelf het leerdoel en de randzaken, naast de gebruikelijke ruis."; }
+#clt-c1:not(:checked) ~ #clt-c2:not(:checked) ~ #clt-c3:not(:checked) ~ #clt-c4:not(:checked) ~ #clt-v2:checked ~ .clt-viz { --t:17.50%; --r:7.50%; --e:20.83%; --f:37.50%; --o:0.00%; --at:0.00%; --ar:0.00%; --L:100.0%; --P:100.0%; --Ltxt:"100%"; --Ptxt:"100%"; --aitxt:"niets overgenomen"; --cap:"Uitgangssituatie: de student verwerkt zelf het leerdoel en de randzaken, naast de gebruikelijke ruis."; }
+#clt-c1:not(:checked) ~ #clt-c2:not(:checked) ~ #clt-c3:not(:checked) ~ #clt-c4:checked ~ #clt-v1:checked ~ .clt-viz { --t:7.00%; --r:15.00%; --e:20.83%; --f:40.50%; --o:0.00%; --at:28.00%; --ar:0.00%; --L:20.0%; --P:100.0%; --Ltxt:"20%"; --Ptxt:"100%"; --aitxt:""; --cap:"Leerdoel-denkwerk overgenomen: het resultaat is goed, maar de student verwerkt het leerdoel nauwelijks zelf: prestatie zonder leren."; }
+#clt-c1:not(:checked) ~ #clt-c2:not(:checked) ~ #clt-c3:not(:checked) ~ #clt-c4:checked ~ #clt-v2:checked ~ .clt-viz { --t:3.50%; --r:7.50%; --e:20.83%; --f:51.50%; --o:0.00%; --at:14.00%; --ar:0.00%; --L:20.0%; --P:100.0%; --Ltxt:"20%"; --Ptxt:"100%"; --aitxt:""; --cap:"Leerdoel-denkwerk overgenomen: het resultaat is goed, maar de student verwerkt het leerdoel nauwelijks zelf: prestatie zonder leren."; }
+#clt-c1:not(:checked) ~ #clt-c2:not(:checked) ~ #clt-c3:checked ~ #clt-c4:not(:checked) ~ #clt-v1:checked ~ .clt-viz { --t:35.00%; --r:0.00%; --e:20.83%; --f:27.50%; --o:0.00%; --at:0.00%; --ar:15.00%; --L:100.0%; --P:100.0%; --Ltxt:"100%"; --Ptxt:"100%"; --aitxt:""; --cap:"Randzaken overgenomen: er is ruimte over. Die levert pas leren op als de opdracht er een beroep op doet, bijvoorbeeld zelf uitleggen of variatie."; }
+#clt-c1:not(:checked) ~ #clt-c2:not(:checked) ~ #clt-c3:checked ~ #clt-c4:not(:checked) ~ #clt-v2:checked ~ .clt-viz { --t:17.50%; --r:0.00%; --e:20.83%; --f:45.00%; --o:0.00%; --at:0.00%; --ar:7.50%; --L:100.0%; --P:100.0%; --Ltxt:"100%"; --Ptxt:"100%"; --aitxt:""; --cap:"Randzaken overgenomen: er is ruimte over. Die levert pas leren op als de opdracht er een beroep op doet, bijvoorbeeld zelf uitleggen of variatie."; }
+#clt-c1:not(:checked) ~ #clt-c2:not(:checked) ~ #clt-c3:checked ~ #clt-c4:checked ~ #clt-v1:checked ~ .clt-viz { --t:7.00%; --r:0.00%; --e:20.83%; --f:55.50%; --o:0.00%; --at:28.00%; --ar:15.00%; --L:20.0%; --P:100.0%; --Ltxt:"20%"; --Ptxt:"100%"; --aitxt:""; --cap:"Randzaken overgenomen, leerdoel-denkwerk overgenomen: het resultaat is goed, maar de student verwerkt het leerdoel nauwelijks zelf: prestatie zonder leren."; }
+#clt-c1:not(:checked) ~ #clt-c2:not(:checked) ~ #clt-c3:checked ~ #clt-c4:checked ~ #clt-v2:checked ~ .clt-viz { --t:3.50%; --r:0.00%; --e:20.83%; --f:59.00%; --o:0.00%; --at:14.00%; --ar:7.50%; --L:20.0%; --P:100.0%; --Ltxt:"20%"; --Ptxt:"100%"; --aitxt:""; --cap:"Randzaken overgenomen, leerdoel-denkwerk overgenomen: het resultaat is goed, maar de student verwerkt het leerdoel nauwelijks zelf: prestatie zonder leren."; }
+#clt-c1:not(:checked) ~ #clt-c2:checked ~ #clt-c3:not(:checked) ~ #clt-c4:not(:checked) ~ #clt-v1:checked ~ .clt-viz { --t:35.00%; --r:15.00%; --e:41.67%; --f:0.00%; --o:8.33%; --at:0.00%; --ar:0.00%; --L:83.3%; --P:83.3%; --Ltxt:"83%"; --Ptxt:"83%"; --aitxt:"niets overgenomen"; --cap:"Extra ruis (prompten, controleren): de totale last past niet in het werkgeheugen, dus leren komt onder druk."; }
+#clt-c1:not(:checked) ~ #clt-c2:checked ~ #clt-c3:not(:checked) ~ #clt-c4:not(:checked) ~ #clt-v2:checked ~ .clt-viz { --t:17.50%; --r:7.50%; --e:41.67%; --f:16.67%; --o:0.00%; --at:0.00%; --ar:0.00%; --L:100.0%; --P:100.0%; --Ltxt:"100%"; --Ptxt:"100%"; --aitxt:"niets overgenomen"; --cap:"Extra ruis (prompten, controleren): het leerdoel-denkwerk blijft bij de student."; }
+#clt-c1:not(:checked) ~ #clt-c2:checked ~ #clt-c3:not(:checked) ~ #clt-c4:checked ~ #clt-v1:checked ~ .clt-viz { --t:7.00%; --r:15.00%; --e:41.67%; --f:19.67%; --o:0.00%; --at:28.00%; --ar:0.00%; --L:20.0%; --P:100.0%; --Ltxt:"20%"; --Ptxt:"100%"; --aitxt:""; --cap:"Extra ruis (prompten, controleren), leerdoel-denkwerk overgenomen: het resultaat is goed, maar de student verwerkt het leerdoel nauwelijks zelf: prestatie zonder leren."; }
+#clt-c1:not(:checked) ~ #clt-c2:checked ~ #clt-c3:not(:checked) ~ #clt-c4:checked ~ #clt-v2:checked ~ .clt-viz { --t:3.50%; --r:7.50%; --e:41.67%; --f:30.67%; --o:0.00%; --at:14.00%; --ar:0.00%; --L:20.0%; --P:100.0%; --Ltxt:"20%"; --Ptxt:"100%"; --aitxt:""; --cap:"Extra ruis (prompten, controleren), leerdoel-denkwerk overgenomen: het resultaat is goed, maar de student verwerkt het leerdoel nauwelijks zelf: prestatie zonder leren."; }
+#clt-c1:not(:checked) ~ #clt-c2:checked ~ #clt-c3:checked ~ #clt-c4:not(:checked) ~ #clt-v1:checked ~ .clt-viz { --t:35.00%; --r:0.00%; --e:41.67%; --f:6.67%; --o:0.00%; --at:0.00%; --ar:15.00%; --L:100.0%; --P:100.0%; --Ltxt:"100%"; --Ptxt:"100%"; --aitxt:""; --cap:"Extra ruis (prompten, controleren), randzaken overgenomen: het leerdoel-denkwerk blijft bij de student."; }
+#clt-c1:not(:checked) ~ #clt-c2:checked ~ #clt-c3:checked ~ #clt-c4:not(:checked) ~ #clt-v2:checked ~ .clt-viz { --t:17.50%; --r:0.00%; --e:41.67%; --f:24.17%; --o:0.00%; --at:0.00%; --ar:7.50%; --L:100.0%; --P:100.0%; --Ltxt:"100%"; --Ptxt:"100%"; --aitxt:""; --cap:"Extra ruis (prompten, controleren), randzaken overgenomen: er is ruimte over. Die levert pas leren op als de opdracht er een beroep op doet, bijvoorbeeld zelf uitleggen of variatie."; }
+#clt-c1:not(:checked) ~ #clt-c2:checked ~ #clt-c3:checked ~ #clt-c4:checked ~ #clt-v1:checked ~ .clt-viz { --t:7.00%; --r:0.00%; --e:41.67%; --f:34.67%; --o:0.00%; --at:28.00%; --ar:15.00%; --L:20.0%; --P:100.0%; --Ltxt:"20%"; --Ptxt:"100%"; --aitxt:""; --cap:"Extra ruis (prompten, controleren), randzaken overgenomen, leerdoel-denkwerk overgenomen: het resultaat is goed, maar de student verwerkt het leerdoel nauwelijks zelf: prestatie zonder leren."; }
+#clt-c1:not(:checked) ~ #clt-c2:checked ~ #clt-c3:checked ~ #clt-c4:checked ~ #clt-v2:checked ~ .clt-viz { --t:3.50%; --r:0.00%; --e:41.67%; --f:38.17%; --o:0.00%; --at:14.00%; --ar:7.50%; --L:20.0%; --P:100.0%; --Ltxt:"20%"; --Ptxt:"100%"; --aitxt:""; --cap:"Extra ruis (prompten, controleren), randzaken overgenomen, leerdoel-denkwerk overgenomen: het resultaat is goed, maar de student verwerkt het leerdoel nauwelijks zelf: prestatie zonder leren."; }
+#clt-c1:checked ~ #clt-c2:not(:checked) ~ #clt-c3:not(:checked) ~ #clt-c4:not(:checked) ~ #clt-v1:checked ~ .clt-viz { --t:35.00%; --r:15.00%; --e:4.17%; --f:29.17%; --o:0.00%; --at:0.00%; --ar:0.00%; --L:100.0%; --P:100.0%; --Ltxt:"100%"; --Ptxt:"100%"; --aitxt:"niets overgenomen"; --cap:"Ruis weg: er is ruimte over. Die levert pas leren op als de opdracht er een beroep op doet, bijvoorbeeld zelf uitleggen of variatie."; }
+#clt-c1:checked ~ #clt-c2:not(:checked) ~ #clt-c3:not(:checked) ~ #clt-c4:not(:checked) ~ #clt-v2:checked ~ .clt-viz { --t:17.50%; --r:7.50%; --e:4.17%; --f:54.17%; --o:0.00%; --at:0.00%; --ar:0.00%; --L:100.0%; --P:100.0%; --Ltxt:"100%"; --Ptxt:"100%"; --aitxt:"niets overgenomen"; --cap:"Ruis weg: er is ruimte over. Die levert pas leren op als de opdracht er een beroep op doet, bijvoorbeeld zelf uitleggen of variatie."; }
+#clt-c1:checked ~ #clt-c2:not(:checked) ~ #clt-c3:not(:checked) ~ #clt-c4:checked ~ #clt-v1:checked ~ .clt-viz { --t:7.00%; --r:15.00%; --e:4.17%; --f:57.17%; --o:0.00%; --at:28.00%; --ar:0.00%; --L:20.0%; --P:100.0%; --Ltxt:"20%"; --Ptxt:"100%"; --aitxt:""; --cap:"Ruis weg, leerdoel-denkwerk overgenomen: het resultaat is goed, maar de student verwerkt het leerdoel nauwelijks zelf: prestatie zonder leren."; }
+#clt-c1:checked ~ #clt-c2:not(:checked) ~ #clt-c3:not(:checked) ~ #clt-c4:checked ~ #clt-v2:checked ~ .clt-viz { --t:3.50%; --r:7.50%; --e:4.17%; --f:68.17%; --o:0.00%; --at:14.00%; --ar:0.00%; --L:20.0%; --P:100.0%; --Ltxt:"20%"; --Ptxt:"100%"; --aitxt:""; --cap:"Ruis weg, leerdoel-denkwerk overgenomen: het resultaat is goed, maar de student verwerkt het leerdoel nauwelijks zelf: prestatie zonder leren."; }
+#clt-c1:checked ~ #clt-c2:not(:checked) ~ #clt-c3:checked ~ #clt-c4:not(:checked) ~ #clt-v1:checked ~ .clt-viz { --t:35.00%; --r:0.00%; --e:4.17%; --f:44.17%; --o:0.00%; --at:0.00%; --ar:15.00%; --L:100.0%; --P:100.0%; --Ltxt:"100%"; --Ptxt:"100%"; --aitxt:""; --cap:"Ruis weg, randzaken overgenomen: er is ruimte over. Die levert pas leren op als de opdracht er een beroep op doet, bijvoorbeeld zelf uitleggen of variatie."; }
+#clt-c1:checked ~ #clt-c2:not(:checked) ~ #clt-c3:checked ~ #clt-c4:not(:checked) ~ #clt-v2:checked ~ .clt-viz { --t:17.50%; --r:0.00%; --e:4.17%; --f:61.67%; --o:0.00%; --at:0.00%; --ar:7.50%; --L:100.0%; --P:100.0%; --Ltxt:"100%"; --Ptxt:"100%"; --aitxt:""; --cap:"Ruis weg, randzaken overgenomen: er is ruimte over. Die levert pas leren op als de opdracht er een beroep op doet, bijvoorbeeld zelf uitleggen of variatie."; }
+#clt-c1:checked ~ #clt-c2:not(:checked) ~ #clt-c3:checked ~ #clt-c4:checked ~ #clt-v1:checked ~ .clt-viz { --t:7.00%; --r:0.00%; --e:4.17%; --f:72.17%; --o:0.00%; --at:28.00%; --ar:15.00%; --L:20.0%; --P:100.0%; --Ltxt:"20%"; --Ptxt:"100%"; --aitxt:""; --cap:"Ruis weg, randzaken overgenomen, leerdoel-denkwerk overgenomen: het resultaat is goed, maar de student verwerkt het leerdoel nauwelijks zelf: prestatie zonder leren."; }
+#clt-c1:checked ~ #clt-c2:not(:checked) ~ #clt-c3:checked ~ #clt-c4:checked ~ #clt-v2:checked ~ .clt-viz { --t:3.50%; --r:0.00%; --e:4.17%; --f:75.67%; --o:0.00%; --at:14.00%; --ar:7.50%; --L:20.0%; --P:100.0%; --Ltxt:"20%"; --Ptxt:"100%"; --aitxt:""; --cap:"Ruis weg, randzaken overgenomen, leerdoel-denkwerk overgenomen: het resultaat is goed, maar de student verwerkt het leerdoel nauwelijks zelf: prestatie zonder leren."; }
+#clt-c1:checked ~ #clt-c2:checked ~ #clt-c3:not(:checked) ~ #clt-c4:not(:checked) ~ #clt-v1:checked ~ .clt-viz { --t:35.00%; --r:15.00%; --e:25.00%; --f:8.33%; --o:0.00%; --at:0.00%; --ar:0.00%; --L:100.0%; --P:100.0%; --Ltxt:"100%"; --Ptxt:"100%"; --aitxt:"niets overgenomen"; --cap:"Ruis weg, extra ruis (prompten, controleren): het leerdoel-denkwerk blijft bij de student."; }
+#clt-c1:checked ~ #clt-c2:checked ~ #clt-c3:not(:checked) ~ #clt-c4:not(:checked) ~ #clt-v2:checked ~ .clt-viz { --t:17.50%; --r:7.50%; --e:25.00%; --f:33.33%; --o:0.00%; --at:0.00%; --ar:0.00%; --L:100.0%; --P:100.0%; --Ltxt:"100%"; --Ptxt:"100%"; --aitxt:"niets overgenomen"; --cap:"Ruis weg, extra ruis (prompten, controleren): er is ruimte over. Die levert pas leren op als de opdracht er een beroep op doet, bijvoorbeeld zelf uitleggen of variatie."; }
+#clt-c1:checked ~ #clt-c2:checked ~ #clt-c3:not(:checked) ~ #clt-c4:checked ~ #clt-v1:checked ~ .clt-viz { --t:7.00%; --r:15.00%; --e:25.00%; --f:36.33%; --o:0.00%; --at:28.00%; --ar:0.00%; --L:20.0%; --P:100.0%; --Ltxt:"20%"; --Ptxt:"100%"; --aitxt:""; --cap:"Ruis weg, extra ruis (prompten, controleren), leerdoel-denkwerk overgenomen: het resultaat is goed, maar de student verwerkt het leerdoel nauwelijks zelf: prestatie zonder leren."; }
+#clt-c1:checked ~ #clt-c2:checked ~ #clt-c3:not(:checked) ~ #clt-c4:checked ~ #clt-v2:checked ~ .clt-viz { --t:3.50%; --r:7.50%; --e:25.00%; --f:47.33%; --o:0.00%; --at:14.00%; --ar:0.00%; --L:20.0%; --P:100.0%; --Ltxt:"20%"; --Ptxt:"100%"; --aitxt:""; --cap:"Ruis weg, extra ruis (prompten, controleren), leerdoel-denkwerk overgenomen: het resultaat is goed, maar de student verwerkt het leerdoel nauwelijks zelf: prestatie zonder leren."; }
+#clt-c1:checked ~ #clt-c2:checked ~ #clt-c3:checked ~ #clt-c4:not(:checked) ~ #clt-v1:checked ~ .clt-viz { --t:35.00%; --r:0.00%; --e:25.00%; --f:23.33%; --o:0.00%; --at:0.00%; --ar:15.00%; --L:100.0%; --P:100.0%; --Ltxt:"100%"; --Ptxt:"100%"; --aitxt:""; --cap:"Ruis weg, extra ruis (prompten, controleren), randzaken overgenomen: er is ruimte over. Die levert pas leren op als de opdracht er een beroep op doet, bijvoorbeeld zelf uitleggen of variatie."; }
+#clt-c1:checked ~ #clt-c2:checked ~ #clt-c3:checked ~ #clt-c4:not(:checked) ~ #clt-v2:checked ~ .clt-viz { --t:17.50%; --r:0.00%; --e:25.00%; --f:40.83%; --o:0.00%; --at:0.00%; --ar:7.50%; --L:100.0%; --P:100.0%; --Ltxt:"100%"; --Ptxt:"100%"; --aitxt:""; --cap:"Ruis weg, extra ruis (prompten, controleren), randzaken overgenomen: er is ruimte over. Die levert pas leren op als de opdracht er een beroep op doet, bijvoorbeeld zelf uitleggen of variatie."; }
+#clt-c1:checked ~ #clt-c2:checked ~ #clt-c3:checked ~ #clt-c4:checked ~ #clt-v1:checked ~ .clt-viz { --t:7.00%; --r:0.00%; --e:25.00%; --f:51.33%; --o:0.00%; --at:28.00%; --ar:15.00%; --L:20.0%; --P:100.0%; --Ltxt:"20%"; --Ptxt:"100%"; --aitxt:""; --cap:"Ruis weg, extra ruis (prompten, controleren), randzaken overgenomen, leerdoel-denkwerk overgenomen: het resultaat is goed, maar de student verwerkt het leerdoel nauwelijks zelf: prestatie zonder leren."; }
+#clt-c1:checked ~ #clt-c2:checked ~ #clt-c3:checked ~ #clt-c4:checked ~ #clt-v2:checked ~ .clt-viz { --t:3.50%; --r:0.00%; --e:25.00%; --f:54.83%; --o:0.00%; --at:14.00%; --ar:7.50%; --L:20.0%; --P:100.0%; --Ltxt:"20%"; --Ptxt:"100%"; --aitxt:""; --cap:"Ruis weg, extra ruis (prompten, controleren), randzaken overgenomen, leerdoel-denkwerk overgenomen: het resultaat is goed, maar de student verwerkt het leerdoel nauwelijks zelf: prestatie zonder leren."; }
+/* Cognitive load theory: drie scenario's als gestapelde balken */
+.reveal .cl3 { align-self: stretch; width: 100%; margin-top: 4px; display: flex; flex-direction: column; gap: 18px; }
+.reveal .cl3-t { font-size: 20px; font-weight: 700; margin: 0 0 6px; }
+.reveal .cl3-bar { display: flex; height: 64px; }
+.reveal .cl3-s { box-sizing: border-box; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; border-radius: 8px; box-shadow: inset 2px 0 0 #fff, inset -2px 0 0 #fff; color: #fff; font-size: 15px; line-height: 1.2; overflow: hidden; padding: 0 8px; }
+.reveal .cl3-s b { font-size: 16px; }
+.reveal .cl3-s.i { background: #3a3a3a; }
+.reveal .cl3-s.x { background: #bc0031; }
+.reveal .cl3-s.g { background: #8a8a8a; }
+.reveal .cl3-s.ai { background: repeating-linear-gradient(135deg, #f1f1f1 0, #f1f1f1 5px, #dcdcdc 5px, #dcdcdc 10px); color: #4a4a4a; border: 1px dashed #b8b8b8; box-shadow: none; }
+.reveal .cl3-s.u { background: #fff; color: #6b6b6b; border: 2px dashed #b8b8b8; box-shadow: none; }
+.reveal .cl3-c { font-size: 17px; color: #6b6b6b; margin-top: 6px; }
+
+/* Reviewing the ILOs: text beside a schematic matrix */
+.reveal .review { display: flex; align-items: flex-start; gap: 36px; align-self: stretch; width: 100%; margin-top: 10px; }
+.reveal .review-text { flex: 0 0 330px; font-size: 0.9em; }
+.reveal .matrix { flex: 1; box-sizing: border-box; border: 2px solid #d6d9e3; border-radius: 12px; background: #fff; overflow: hidden; }
+.reveal .mx-head, .reveal .mx-row { display: grid; grid-template-columns: 1.3fr 1fr 1fr; }
+.reveal .mx-head > div { padding: 10px 12px; background: #bc0031; color: #fff; font-weight: 700; font-size: 18px; }
+.reveal .mx-head > div.later { background: #f3f1ee; color: #6b6b6b; border-left: 2px dashed #b8b8b8; }
+.reveal .mx-head small { font-weight: 400; font-size: 14px; }
+.reveal .mx-row { border-top: 2px solid #e6e6e6; height: 64px; }
+.reveal .mx-cell { padding: 10px 12px; display: flex; flex-direction: column; justify-content: center; gap: 7px; }
+.reveal .mx-cell.later { border-left: 2px dashed #b8b8b8; background: repeating-linear-gradient(135deg, #fafafa 0, #fafafa 8px, #f1f1f1 8px, #f1f1f1 16px); }
+.reveal .sk { display: block; height: 9px; border-radius: 5px; background: #d9d9d9; }
+.reveal .sk.w90{width:90%} .reveal .sk.w80{width:80%} .reveal .sk.w95{width:95%} .reveal .sk.w75{width:75%}
+.reveal .sk.w55{width:55%} .reveal .sk.w45{width:45%} .reveal .sk.w60{width:60%} .reveal .sk.w40{width:40%}
+.reveal .chip { display: block; width: 70%; height: 24px; border-radius: 999px; border: 2px solid #3a3a3a; background: #fff; }
+/* Matrix variants */
+.reveal .matrix.mx2 .mx-head, .reveal .matrix.mx2 .mx-row { grid-template-columns: 1.4fr 1fr; }
+.reveal .matrix.mx3 .mx-head, .reveal .matrix.mx3 .mx-row { grid-template-columns: 1.1fr 0.9fr 1.1fr; }
+.reveal .mx-head > div.proc { background: #742167; color: #fff; border-left: 2px solid #fff; }
+.reveal .mx-cell.proc { flex-direction: row; align-items: center; gap: 10px; background: #fbf6fb; border-left: 2px solid #742167; }
+.reveal .postit { display: block; width: 40px; height: 40px; background: #f9e79a; border-radius: 3px; box-shadow: 1px 2px 3px rgba(0,0,0,.25); }
+.reveal section.assure-slide .review-text { flex: 0 0 400px; font-size: 0.72em; }
+.reveal section.assure-slide .review { margin-top: 70px; }
+.reveal section.assure-slide .callout { font-size: 1em; margin: 0; }
+.reveal section.assure-slide .review { align-items: stretch; }
+.reveal section.assure-slide .review-text { display: flex; flex-direction: column; }
+.reveal section.assure-slide .review-text .callout { flex: 1; display: flex; flex-direction: column; }
+.reveal section.assure-slide .review-text .callout .callout-content { flex: 1; }
+.reveal section.assure-slide .matrix { display: flex; flex-direction: column; }
+.reveal section.assure-slide .matrix .mx-row { flex: 1; height: auto; }
+.reveal section.assure-slide .assure-remember { margin-top: 18px; font-size: 22px; }
+/* Who sees this: question first, answers on click */
+.reveal section.who-slide { display: flex !important; flex-direction: column; justify-content: center; }
+.reveal .who-q { text-align: center; align-self: stretch; width: 100%; }
+.reveal .who-hand { font-size: 64px; color: #bc0031; line-height: 1; }
+.reveal .who-hand i { color: #bc0031; }
+.reveal .who-main { font-size: 96px; font-weight: 700; color: #bc0031; line-height: 1.1; margin-top: 10px; }
+.reveal .who-sub { font-size: 38px; color: #1a1a1a; margin-top: 16px; }
+.reveal .who-answers { align-self: stretch; width: 100%; margin-top: 36px; display: flex; flex-direction: column; gap: 14px; min-height: 190px; }
+.reveal .who-a { display: flex; align-items: center; gap: 18px; padding: 14px 20px; background: #fff; border: 2px solid #d6d9e3; border-left: 8px solid #bc0031; border-radius: 10px; font-size: 24px; line-height: 1.3; }
+.reveal .who-a b { display: block; font-size: 28px; color: #1a1a1a; }
+.reveal .who-ic { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 50%; background: #bc0031; color: #fff; font-size: 24px; }
+.reveal .who-ic i { color: #fff; }
+/* To take with you */
+.reveal .take { display: flex; align-items: center; gap: 24px; align-self: stretch; width: 100%; margin-top: 10px; }
+.reveal .take-text { flex: 0 0 340px; font-size: 0.95em; }
+.reveal .take-img { flex: 1; min-width: 0; }
+.reveal .take-img p { margin: 0; }
+.reveal .take-img img { display: block; width: 100%; max-width: none; max-height: none; margin: 0; border-radius: 8px; }
+/* References */
+.reveal section.refs-slide .refs { font-size: 0.5em; line-height: 1.3; }
+.reveal section.refs-slide .refs ul { margin-left: 0; padding-left: 1.1em; }
+.reveal section.refs-slide .refs li { margin-bottom: 0.7em; overflow-wrap: anywhere; }
+.reveal section.refs-slide h3 { font-size: 0.9em; color: #6b6b6b; margin: 0.3em 0 0.4em; }
+</style>
+
+
+
+
+<split even gap="3">
+
+<div class="ts-left">
+<h1>GenAI in Project 1</h1>
+<h2>BSc. Bèta-gamma</h2>
+<p class="vlt-title-meta"><span class="vlt-name">Vincent Tijms</span><br><span class="vlt-role">Onderwijsadviseur GenAI en toetsing, TLC FNWI</span><br><span class="vlt-date"></span></p>
+</div>
+
+<img src="Assets/stemmies/stemmie-kanban.png" alt="" style="width: 330px; object-fit: fill">
+
+
+</split>
+</div></script></section><section data-separator="?
+---?
+" data-separator-vertical="?
+--?
+" data-separator-notes="note:" data-markdown><script type="text/template"><!-- .slide: class="top-title plan-slide drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: start; justify-content: center" absolute="true">
+
+# Structuur
+
+<div class="ov">
+<div class="ov-axis"><span style="left:0%">0</span><span style="left:17.442%">15</span><span style="left:34.884%">30</span><span style="left:52.326%">45</span><span style="left:69.767%">60</span><span style="left:87.209%">75</span><span style="left:100%">86 min</span></div>
+<div class="ov-g" style="left:0%;width:36.047%"><div class="ov-name">Visie op GenAI als leermiddel</div><div class="ov-bar"><div class="ov-seg pl" style="flex:3">3′</div><div class="ov-seg pl" style="flex:5">5′</div><div class="ov-seg ex" style="flex:15">15′</div><div class="ov-seg ex" style="flex:8">8′</div></div><div class="ov-sub">doelen, drie kwesties, redenen en stemmen</div></div>
+<div class="ov-g" style="left:36.047%;width:5.814%"><div class="ov-name nw">Didactiek</div><div class="ov-bar"><div class="ov-seg pl" style="flex:3">3′</div><div class="ov-seg pl" style="flex:2">2′</div></div></div>
+<div class="ov-g pz-g" style="left:41.86%;width:5.814%"><div class="ov-name nw"></div><div class="ov-bar"><div class="ov-seg pz" style="flex:5"><i class="fas fa-mug-hot"></i>5′</div></div><div class="ov-sub pzl">Pauze</div></div>
+<div class="ov-g" style="left:47.674%;width:34.884%"><div class="ov-name">Leerproces in kaart</div><div class="ov-bar"><div class="ov-seg pl" style="flex:5">5′</div><div class="ov-seg ex" style="flex:15">15′</div><div class="ov-seg ex" style="flex:10">10′</div></div><div class="ov-sub">vakleerdoelen, fasen en de rol van GenAI</div></div>
+<div class="ov-g" style="left:82.558%;width:17.442%"><div class="ov-name">Werkvormen</div><div class="ov-bar"><div class="ov-seg pl" style="flex:5">5′</div><div class="ov-seg ex" style="flex:8">8′</div><div class="ov-seg pl" style="flex:2">2′</div></div><div class="ov-sub">bewijs, werkvorm en afsluiting</div></div>
+</div>
+</div></script></section><section data-separator="?
+---?
+" data-separator-vertical="?
+--?
+" data-separator-notes="note:" data-markdown><script type="text/template"><!-- .slide: class="top-title issues-slide drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: start; justify-content: center" absolute="true">
+
+# Aanpak op curriculumniveau
+
+
+<img src="Assets/vlt-session-setup-nl.png" alt="" style="width: 880px; object-fit: fill">
+</div></script></section><section data-separator="?
+---?
+" data-separator-vertical="?
+--?
+" data-separator-notes="note:" data-markdown><script type="text/template"><!-- .slide: class="top-title kw-slide drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: start; justify-content: center" absolute="true">
+
+# Drie kwesties
+
+<div class="kw">
+<div class="kw-card"><div class="kw-top"><span class="kw-n">1</span><span class="kw-ic"><i class="fas fa-bullseye"></i></span></div><div class="kw-q">Willen we <b>GenAI-specifieke leerlijndoelen</b>?</div></div>
+<div class="kw-card"><div class="kw-top"><span class="kw-n">2</span><span class="kw-ic"><i class="fas fa-clipboard-check"></i></span></div><div class="kw-q">Willen we het <b>toetsprogramma</b> aanpassen aan GenAI?</div></div>
+<div class="kw-card"><div class="kw-top"><span class="kw-n">3</span><span class="kw-ic"><i class="fas fa-book-open-reader"></i></span></div><div class="kw-q">Willen we GenAI inzetten als <b>leermiddel</b>?</div></div>
+</div>
+</div></script></section><section data-separator="?
+---?
+" data-separator-vertical="?
+--?
+" data-separator-notes="note:" data-markdown><script type="text/template"><!-- .slide: class="drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: start; justify-content: center" absolute="true">
+
+# Willen we GenAI inzetten als leermiddel?
+
+
+>[!example] Redenen bedenken<span class="ex-time"><i class="fas fa-clock"></i> 15 min</span>
+>Op het whiteboard staan twee kolommen: ja en nee
+> 1. Plaats ongeacht je positie redenen voor en tegen het inzetten van GenAI in Project 1
+> 2. Beperk je niet tot redenen die je zelf zwaar weegt: vertegenwoordig ook partijen die nu niet aanwezig zijn
+> 3. Als er discussie ontstaat, plaats extra argumenten ook als reden op het bord
+</div></script></section><section data-separator="?
+---?
+" data-separator-vertical="?
+--?
+" data-separator-notes="note:" data-markdown><script type="text/template"><!-- .slide: class="drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: start; justify-content: center" absolute="true">
+
+# Willen we GenAI inzetten als leermiddel?
+
+
+>[!example] Stemmen<span class="ex-time"><i class="fas fa-clock"></i> 8 min</span>
+>Kijk naar het overzicht met redenen
+> 1. Breng een **enkele stem uit op je positie** (ja of nee)
+> 2. Geef ook **drie stemmen** aan redenen die je belangrijk acht. Die hoeven niet in lijn te zijn met je positie!
+> 3. Als iedereen gestemd heeft, maken we de balans op
+> 4. Wat voor visie op GenAI in Project 1 levert dit op?
+</div></script></section><section ><section data-separator="?
+---?
+" data-separator-vertical="?
+--?
+" data-separator-notes="note:" data-markdown><script type="text/template"><!-- .slide: class="top-title cl3-slide drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: start; justify-content: center" absolute="true">
+
+# Cognitive load theory
+
+<div class="cl3">
+<div class="cl3-r"><div class="cl3-t">Zonder GenAI</div><div class="cl3-bar"><div class="cl3-s i" style="width:40%"><b>Intrinsieke last</b><span>het denkwerk van het leerdoel</span></div><div class="cl3-s x" style="width:35%"><b>Extraneuze last</b><span>ruis door ontwerp of tool</span></div><div class="cl3-s g" style="width:25%"><b>Germane load</b><span>bouwt schema's</span></div></div><div class="cl3-c">Uitgangssituatie: de student denkt zelf</div></div>
+<div class="cl3-r"><div class="cl3-t">GenAI haalt de ruis weg</div><div class="cl3-bar"><div class="cl3-s i" style="width:40%"><b>Intrinsieke last</b><span>blijft bij de student</span></div><div class="cl3-s x" style="width:8%"></div><div class="cl3-s g" style="width:52%"><b>Germane load</b><span>meer ruimte voor schemavorming</span></div></div><div class="cl3-c">Winst: minder capaciteit gaat naar ruis, meer naar schemavorming</div></div>
+<div class="cl3-r"><div class="cl3-t">GenAI neemt het denkwerk over</div><div class="cl3-bar"><div class="cl3-s i" style="width:10%"></div><div class="cl3-s ai" style="width:30%"><b>Overgenomen door de AI</b></div><div class="cl3-s x" style="width:8%"></div><div class="cl3-s g" style="width:7%"></div><div class="cl3-s u" style="width:45%"><b>Capaciteit blijft ongebruikt</b></div></div><div class="cl3-c">Prestatie zonder leren: er valt weinig te verwerken en er worden nauwelijks schema's gebouwd</div></div>
+</div>
+</div></script></section><section data-separator="?
+---?
+" data-separator-vertical="?
+--?
+" data-separator-notes="note:" data-markdown><script type="text/template"><!-- .slide: class="top-title clt-slide drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: start; justify-content: center" absolute="true">
+
+# Cognitive load theory
+
+<div class="clt">
+<input type="checkbox" id="clt-c1" class="clt-in">
+<input type="checkbox" id="clt-c2" class="clt-in">
+<input type="checkbox" id="clt-c3" class="clt-in">
+<input type="checkbox" id="clt-c4" class="clt-in">
+<input type="radio" name="clt-v" id="clt-v1" class="clt-in" checked>
+<input type="radio" name="clt-v" id="clt-v2" class="clt-in">
+<div class="clt-ctrl"><div class="clt-r"><span class="lbl">GenAI…</span><label class="tg" for="clt-c1">haalt ruis weg</label><label class="tg" for="clt-c2">voegt ruis toe</label><label class="tg" for="clt-c3">neemt randzaken over</label><label class="tg" for="clt-c4">neemt het leerdoel-denkwerk over</label></div><div class="clt-r"><span class="lbl w">Voorkennis student</span><label for="clt-v1">Beginner</label><label for="clt-v2">Gevorderd</label></div></div>
+<div class="clt-viz">
+<div class="clt-title">Werkgeheugen van de student</div>
+<div class="clt-track"><div class="clt-seg t"><span>Leerdoel</span></div><div class="clt-seg r"><span>Randzaken</span></div><div class="clt-seg e"><span>Ruis</span></div><div class="clt-seg f"><span>Vrij</span></div><div class="clt-over">overbelast</div><div class="clt-line"><b>capaciteit</b></div></div>
+<div class="clt-leg"><span><i class="t"></i>Intrinsiek: leerdoel</span><span><i class="r"></i>Intrinsiek: randzaken</span><span><i class="e"></i>Extraneous</span><span><i class="f"></i>Vrije capaciteit</span></div>
+<div class="clt-title">Verwerkt door GenAI (buiten het werkgeheugen van de student)</div>
+<div class="clt-track ai"><div class="clt-seg at"><span>Leerdoel</span></div><div class="clt-seg ar"><span>Randzaken</span></div></div>
+<div class="clt-row"><div class="clt-m l"><div class="clt-mt">Leren: leerdoel-denkwerk door de student</div><div class="clt-mb"><div class="clt-mf"></div></div></div><div class="clt-m p"><div class="clt-mt">Prestatie: resultaat van de taak</div><div class="clt-mb"><div class="clt-mf"></div></div></div></div>
+</div></div>
+</div></script></section></section><section data-separator="?
+---?
+" data-separator-vertical="?
+--?
+" data-separator-notes="note:" data-markdown><script type="text/template"><!-- .slide: class="drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: start; justify-content: center" absolute="true">
+
+# Didactische tips bij GenAI-gebruik
+
+- Kijk waar het leren zit in Project 1: op die plekken wil je studenten betrokken en actief bezig zien
+- Open het gesprek: in voortgangsgesprekken of werkgroepen kan ruimte zijn om het daadwerkelijke GenAI-gebruik te bespreken
+- Als je het GenAI-gebruik zelf wil structureren, gebruik dan artefacten/persona's en/of leeractiviteiten met toezicht
+</div></script></section><section data-separator="?
+---?
+" data-separator-vertical="?
+--?
+" data-separator-notes="note:" data-markdown><script type="text/template"><!-- .slide: class="who-slide pause-slide drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: start; justify-content: center" absolute="true">
+
+<div class="who-q"><div class="who-hand"><i class="fas fa-mug-hot"></i></div><div class="who-main">Pauze</div><div class="who-sub">5 minuten</div></div>
+</div></script></section><section data-separator="?
+---?
+" data-separator-vertical="?
+--?
+" data-separator-notes="note:" data-markdown><script type="text/template"><!-- .slide: class="top-title ilo-slide drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: start; justify-content: center" absolute="true">
+
+# Vakleerdoelen _Project 1_
+
+De student...
+
+<div class="ilo">
+<div class="ilo-card big"><b>Onderzoek opzetten en uitvoeren</b><ul><li>kan een multidisciplinair onderzoeksvoorstel ontwikkelen.</li><li>heeft basiskennis van verschillende (theoretische) benaderingen en concepten binnen het gekozen domein en kan hiervan gebruik maken in het eigen onderzoek.</li><li>heeft basiskennis om onderzoeksmethoden te selecteren en te gebruiken om binnen het gekozen domein data te verzamelen, analyseren en hieraan conclusies te verbinden.</li><li>kan uitleggen wat de bijdragen en beperkingen van gebruikte domeinspecifieke (theoretische) perspectieven, concepten en onderzoeksmethoden zijn om de onderzoeksvraag te beantwoorden.</li></ul></div>
+<div class="ilo-card"><b>Presenteren en feedback</b><ul><li>kan feedback geven, ontvangen en verwerken.</li><li>kan op een heldere wijze wetenschappelijke resultaten in schriftelijke en mondelinge vorm presenteren.</li></ul></div>
+<div class="ilo-card"><b>Samenwerken</b><ul><li>kan in teamverband een interview voorbereiden en houden om snel inzicht te krijgen in een onderwerp.</li><li>heeft basisvaardigheden om samen te werken in een onderzoeksteam en kan reflecteren op leiderschap, lidmaatschap en interactie.</li></ul></div>
+<div class="ilo-card"><b>Reflecteren</b><ul><li>kan reflecteren op de ethische aspecten van het uitgevoerde onderzoek.</li><li>kan reflecteren op de maatschappelijke relevantie van het onderzoek.</li></ul></div>
+</div>
+</div></script></section><section data-separator="?
+---?
+" data-separator-vertical="?
+--?
+" data-separator-notes="note:" data-markdown><script type="text/template"><!-- .slide: class="top-title phases-slide drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: start; justify-content: center" absolute="true">
+
+# Fasen van *Project 1*
+
+<div class="phases">
+<div class="fragment ph-trigger"></div>
+<svg class="ph-ring" viewBox="0 0 884 390"><ellipse cx="442" cy="190" rx="345" ry="150" fill="none" stroke="#d6d9e3" stroke-width="4"></ellipse><polygon points="-10,-8 10,0 -10,8" fill="#bc0031" transform="translate(554.3 48.2) rotate(8.5)"></polygon><polygon points="-10,-8 10,0 -10,8" fill="#bc0031" transform="translate(746.6 119.6) rotate(39.3)"></polygon><polygon points="-10,-8 10,0 -10,8" fill="#bc0031" transform="translate(782.8 213.5) rotate(110.0)"></polygon><polygon points="-10,-8 10,0 -10,8" fill="#bc0031" transform="translate(649.6 309.8) rotate(161.9)"></polygon><polygon points="-10,-8 10,0 -10,8" fill="#bc0031" transform="translate(442.0 340.0) rotate(180.0)"></polygon><polygon points="-10,-8 10,0 -10,8" fill="#bc0031" transform="translate(234.4 309.8) rotate(-161.9)"></polygon><polygon points="-10,-8 10,0 -10,8" fill="#bc0031" transform="translate(101.2 213.5) rotate(-110.0)"></polygon><polygon points="-10,-8 10,0 -10,8" fill="#bc0031" transform="translate(137.4 119.6) rotate(-39.3)"></polygon><polygon points="-10,-8 10,0 -10,8" fill="#bc0031" transform="translate(329.7 48.2) rotate(-8.5)"></polygon></svg>
+<div class="ph-line"></div>
+<div class="ph up" style="--cx:442px;--cy:40px;--lx:82px;--i:0"><div class="ph-card"><span class="ph-n">1</span>Litera&shy;tuur&shy;verkenning / onderwerp</div></div>
+<div class="ph dn" style="--cx:664px;--cy:75px;--lx:172px;--i:1"><div class="ph-card"><span class="ph-n">2</span>Opzet onderzoeks&shy;voorstel</div></div>
+<div class="ph up" style="--cx:782px;--cy:164px;--lx:262px;--i:2"><div class="ph-card"><span class="ph-n">3</span>Onderzoeks&shy;voorstel</div></div>
+<div class="ph dn" style="--cx:741px;--cy:265px;--lx:352px;--i:3"><div class="ph-card"><span class="ph-n">4</span>Data&shy;verzamelings&shy;plan en bijlages</div></div>
+<div class="ph up" style="--cx:560px;--cy:331px;--lx:442px;--i:4"><div class="ph-card"><span class="ph-n">5</span>Expert&shy;interview / reflectie samenwerking</div></div>
+<div class="ph dn" style="--cx:324px;--cy:331px;--lx:532px;--i:5"><div class="ph-card"><span class="ph-n">6</span>Eerste versie onderzoeks&shy;verslag</div></div>
+<div class="ph up" style="--cx:143px;--cy:265px;--lx:622px;--i:6"><div class="ph-card"><span class="ph-n">7</span>Peer-feedback op eerste versie / reactie op peer-feedback</div></div>
+<div class="ph dn" style="--cx:102px;--cy:164px;--lx:712px;--i:7"><div class="ph-card"><span class="ph-n">8</span>Eind&shy;presentatie</div></div>
+<div class="ph up" style="--cx:220px;--cy:75px;--lx:802px;--i:8"><div class="ph-card"><span class="ph-n">9</span>Onderzoeks&shy;verslag</div></div>
+</div>
+</div></script></section><section data-separator="?
+---?
+" data-separator-vertical="?
+--?
+" data-separator-notes="note:" data-markdown><script type="text/template"><!-- .slide: class="fasen-ex drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: start; justify-content: center" absolute="true">
+
+<split even gap="3">
+
+>[!example] Waar zit het leren?<span class="ex-time"><i class="fas fa-clock"></i> 15 min</span>
+>1. Teken het onderzoeksproces van de student uit, verdeeld in stappen die de (typische) student zet
+> 2. Tijdens welke stappen leren studenten het meeste? Tijdens welke het minste?
+> 3. Plaats de vakleerdoelen bij de meest relevante leermomenten (of parkeer ze)
+
+<div class="vsteps-wrap"><div class="vsteps-title">Fasen van <i>Project 1</i></div><div class="vsteps">
+<div class="vstep"><b>1</b><span>Literatuurverkenning / onderwerp</span></div>
+<div class="vstep"><b>2</b><span>Opzet onderzoeksvoorstel</span></div>
+<div class="vstep"><b>3</b><span>Onderzoeksvoorstel</span></div>
+<div class="vstep"><b>4</b><span>Dataverzamelingsplan en bijlages</span></div>
+<div class="vstep"><b>5</b><span>Expertinterview / reflectie samenwerking</span></div>
+<div class="vstep"><b>6</b><span>Eerste versie onderzoeksverslag</span></div>
+<div class="vstep"><b>7</b><span>Peer-feedback op eerste versie / reactie op peer-feedback</span></div>
+<div class="vstep"><b>8</b><span>Eindpresentatie</span></div>
+<div class="vstep"><b>9</b><span>Onderzoeksverslag</span></div>
+</div></div>
+
+</split>
+</div></script></section><section data-separator="?
+---?
+" data-separator-vertical="?
+--?
+" data-separator-notes="note:" data-markdown><script type="text/template"><!-- .slide: class="drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: start; justify-content: center" absolute="true">
+
+>[!example] De rol van GenAI<span class="ex-time"><i class="fas fa-clock"></i> 10 min</span>
+>Bespreek in koppels:
+> 1. Waar zou GenAI een behulpzame rol kunnen spelen _zonder_ de leermomenten te beinvloeden?
+> 2. Waar zou GenAI de leermomenten kunnen verdiepen/versterken?
+</div></script></section><section data-separator="?
+---?
+" data-separator-vertical="?
+--?
+" data-separator-notes="note:" data-markdown><script type="text/template"><!-- .slide: class="drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: start; justify-content: center" absolute="true">
+
+# Het _hoe_ van GenAI-gebruik maakt uit
+
+
+<div class="ev-grid">
+<input type="checkbox" id="ev1" class="ev-toggle"><label for="ev1" class="ev-card"><span class="ev-inner"><span class="ev-face ev-front"><span class="ev-title">Presteren ≠ leren</span><span class="ev-text">Oefenscores omhoog met chatbot, maar 17% slechter op proefwerk zonder AI. AI-tutor met guardrails: scoort zoals controle. ~1,000 leerlingen (<a href="https://doi.org/10.1073/pnas.2422633122" target="_blank">Bastani 2025</a>).</span></span><span class="ev-face ev-back"><span class="ev-q">Wat doen je studenten nu?</span></span></span></label>
+<input type="checkbox" id="ev2" class="ev-toggle"><label for="ev2" class="ev-card"><span class="ev-inner"><span class="ev-face ev-front"><span class="ev-title">AI-tutor</span><span class="ev-text">Een gescripte AI tutor kon studenten beter dan actieve werkvormen voorbereiden op tentamen natuurkunde, N = 194. Stapsgewijs, met correcte antwoorden (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12179260/" target="_blank">Kestin 2025</a>).</span></span><span class="ev-face ev-back"><span class="ev-q">Wat zou een AI-tutor moeten kunnen om jouw studenten voor te bereiden?</span></span></span></label>
+<input type="checkbox" id="ev3" class="ev-toggle"><label for="ev3" class="ev-card"><span class="ev-inner"><span class="ev-face ev-front"><span class="ev-title">Eerst zelf doen</span><span class="ev-text">Problemen aanpakken voor instructie helpt bij het leren van concepten, maar niet bij jonge leerlingen of algemene vaardigheden (<a href="https://doi.org/10.3102/00346543211019105" target="_blank">Sinha &amp; Kapur 2021</a>).</span></span><span class="ev-face ev-back"><span class="ev-q">Wanneer moet de student iets eerst zelf proberen?</span></span></span></label>
+<input type="checkbox" id="ev4" class="ev-toggle"><label for="ev4" class="ev-card"><span class="ev-inner"><span class="ev-face ev-front"><span class="ev-title">Vervanging of aanvulling</span><span class="ev-text">Onbegrensd AI-gebruik: 77% faalde tijdens latere AI-vrije taak, vergeleken met 39% die bijgestuurd werden. Oplossingen vragen leidde tot lagere scores (<a href="https://arxiv.org/abs/2602.20206" target="_blank">Sankaranarayanan 2026</a>; <a href="https://arxiv.org/abs/2409.09047" target="_blank">Lehmann 2025</a>).</span></span><span class="ev-face ev-back"><span class="ev-q">Vragen studenten om uitleg of om oplossingen, en hoe weet je dat?</span></span></span></label>
+<input type="checkbox" id="ev5" class="ev-toggle"><label for="ev5" class="ev-card"><span class="ev-inner"><span class="ev-face ev-front"><span class="ev-title">Voorkennis</span><span class="ev-text">Studenten met minder voorkennis begrepen ook minder met AI: grotere kloof voor beginners die moeite hebben (<a href="https://arxiv.org/abs/2409.09047" target="_blank">Lehmann</a>; <a href="https://arxiv.org/pdf/2405.17739" target="_blank">Prather</a>).</span></span><span class="ev-face ev-back"><span class="ev-q">Wie in jouw cursus heeft iets aan AI, en wie heeft er juist last van?</span></span></span></label>
+<input type="checkbox" id="ev6" class="ev-toggle"><label for="ev6" class="ev-card"><span class="ev-inner"><span class="ev-face ev-front"><span class="ev-title">Formatief versus tentamen</span><span class="ev-text">Formatieve toetsing met AI toegestaan gaf hoge scores, maar tentamen niet, <a href="https://arxiv.org/pdf/2512.10758" target="_blank">in een kleine cursus</a>. Vergelijkbaar bij <a href="https://arxiv.org/pdf/2512.21045v1" target="_blank">wiskunde</a>.</span></span><span class="ev-face ev-back"><span class="ev-q">Wat zegt formatieve toetsing je nog?</span></span></span></label>
+<input type="checkbox" id="ev7" class="ev-toggle"><label for="ev7" class="ev-card"><span class="ev-inner"><span class="ev-face ev-front"><span class="ev-title">Hulp bij uitleg</span><span class="ev-text">In een AI-vak bleek een chatbot vragen om uitleg en verklaringen tot hogere resultaten te leiden, maar afsnijden van opdrachten juist tot lagere. (<a href="https://arxiv.org/pdf/2503.07928v4" target="_blank">StudyChat</a>).</span></span><span class="ev-face ev-back"><span class="ev-q">Hoe kun je goed GenAI-gebruik laten zien tijdens contacturen?</span></span></span></label>
+<input type="checkbox" id="ev8" class="ev-toggle"><label for="ev8" class="ev-card"><span class="ev-inner"><span class="ev-face ev-front"><span class="ev-title">Wat studenten zeggen</span><span class="ev-text">Natuurkunde MSc enquete, n = 120: 85% beperkt opzettelijk het gebruik, 40% vindt het makkelijk om met AI werk in te leveren dat ze niet begrjipen, 11% grijpt direct naar AI als ze iets niet begrijpen.</span></span><span class="ev-face ev-back"><span class="ev-q">Sluit dit aan bij jullie ervaringen?</span></span></span></label>
+</div>
+
+<aside class="notes"></div></aside></script></section><section data-separator="?
+---?
+" data-separator-vertical="?
+--?
+" data-separator-notes="note:" data-markdown><script type="text/template"><!-- .slide: class="drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: start; justify-content: center" absolute="true">
+
+>[!example]Bedenk een werkvorm<span class="ex-time"><i class="fas fa-clock"></i>8 min</span>
+>Werk in koppels en pitch een werkvorm om
+> - GenAI in te zetten ter versterking van een leerproces in *Project 1* of
+> - Kritisch te reflecteren op GenAI-gebruik
+</div></script></section><section data-separator="?
+---?
+" data-separator-vertical="?
+--?
+" data-separator-notes="note:" data-markdown><script type="text/template"><!-- .slide: class="drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: start; justify-content: center" absolute="true">
+
+# Wat neem je mee naar huis?
+
+- Welk idee voor een werkvorm zou je verder willen uitwerken?
+- Hoe kun je een open gesprek met studenten over GenAI-gebruik blijven voeren?
+- Hoe maak je duidelijk welk GenAI-gebruik wel of niet wenselijk is?
+</div></script></section><section data-separator="?
+---?
+" data-separator-vertical="?
+--?
+" data-separator-notes="note:" data-markdown><script type="text/template"><!-- .slide: class="thanks drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: start; justify-content: center" absolute="true">
+
+# Dank!
+
+<div class="thx-grid">
+<div class="thx-list">
+<div class="thx-row"><div><div class="thx-name">Vincent Tijms</div><div class="thx-role">Onderwijsadvies GenAI en Toetsing</div></div><a class="thx-link" href="mailto:v.tijms@uva.nl">v.tijms@uva.nl</a></div>
+<div class="thx-row"><div><div class="thx-name">TLC Science AI Team</div><div class="thx-role">Expertise team AI in education</div></div><a class="thx-link" href="mailto:ai-tlc-science@uva.nl">ai-tlc-science@uva.nl</a></div>
+<div class="thx-row"><div><div class="thx-name">Slides</div><div class="thx-role">Available online</div></div><a class="thx-link" href="https://slides.connectingcells.com">slides.connectingcells.com</a></div>
+</div>
+<div class="thx-qr">
+
+<img src="Assets/genai-in-bg-project-1-qr.png" alt="" style="object-fit: scale-down">
+
+
+Scan for the slides
+
+</div>
+</div>
+</div></script></section><section data-separator="?
+---?
+" data-separator-vertical="?
+--?
+" data-separator-notes="note:" data-markdown><script type="text/template"><!-- .slide: class="top-title refs-slide drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: start; justify-content: center" absolute="true">
+
+# References (1/2)
+
+### Evidence cards
+
+<div class="refs">
+
+- Bastani, H., Bastani, O., Sungu, A., Ge, H., Kabakcı, Ö., & Mariman, R. (2025). Generative AI without guardrails can harm learning: Evidence from high school mathematics. _PNAS, 122_(26). https://doi.org/10.1073/pnas.2422633122
+- Kestin, G., Miller, K., Klales, A., Milbourne, T., & Ponti, G. (2025). AI tutoring outperforms in-class active learning: an RCT introducing a novel research-based design in an authentic educational setting. _Scientific Reports, 15_(1). https://doi.org/10.1038/s41598-025-97652-6
+- Sinha, T., & Kapur, M. (2021). When problem solving followed by instruction works: Evidence for productive failure. _Review of Educational Research, 91_(5), 761-798. https://doi.org/10.3102/00346543211019105
+- Sankaranarayanan, S. (2026). Mitigating "epistemic debt" in generative AI-scaffolded novice programming using metacognitive scripts. https://arxiv.org/abs/2602.20206
+- Lehmann, M., Cornelius, P. B., & Sting, F. J. (2025). AI meets the classroom: When do large language models harm learning? https://arxiv.org/abs/2409.09047
+- Prather, J., et al. (2024). The widening gap: The benefits and harms of generative AI for novice programmers. https://arxiv.org/abs/2405.17739
+
+</div>
+</div></script></section><section data-separator="?
+---?
+" data-separator-vertical="?
+--?
+" data-separator-notes="note:" data-markdown><script type="text/template"><!-- .slide: class="top-title refs-slide drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: start; justify-content: center" absolute="true">
+
+# References (2/2)
+
+### Evidence cards, continued
+
+<div class="refs">
+
+- McNichols, H., Ikram, F., & Lan, A. (2025). The StudyChat dataset: Analyzing student dialogues with ChatGPT in an artificial intelligence course. https://arxiv.org/abs/2503.07928
+- Ding, K. (2025). Designing AI-resilient assessments using interconnected problems. https://arxiv.org/abs/2512.10758
+- Wang, S., Xia, Q., & Ye, Q. (2025). Synthetic fluency and epistemic offloading in undergraduate mathematics in the age of AI. https://arxiv.org/abs/2512.21045
+
+</div>
+
+### Further reading
+
+<div class="refs">
+
+- Bearman, M., Tai, J., Dawson, P., Boud, D., & Ajjawi, R. (2024). Developing evaluative judgement for a time of generative artificial intelligence. _Assessment & Evaluation in Higher Education, 49_(6), 893-905. https://doi.org/10.1080/02602938.2024.2335321
+
+</div>
+</div></script></section></div>
+    </div>
+
+    <script src="../_shared/1cc66e6465f6/dist/reveal.js"></script>
+    <script src="../_shared/1cc66e6465f6/plugin/notes/notes.js"></script>
+    <script src="../_shared/1cc66e6465f6/plugin/markdown/markdown.js"></script>
+    <script src="../_shared/1cc66e6465f6/plugin/obsidian-markdown.js"></script>
+    <script src="../_shared/1cc66e6465f6/plugin/highlight/highlight.js"></script>
+
+    <script src="../_shared/1cc66e6465f6/plugin/zoom/zoom.js"></script>
+    <script src="../_shared/1cc66e6465f6/plugin/math/math.js"></script>
+    <script src="../_shared/1cc66e6465f6/plugin/mermaid/mermaid.js"></script>
+    <script src="../_shared/1cc66e6465f6/plugin/chart/chart.umd.js"></script>
+    <script src="../_shared/1cc66e6465f6/plugin/chart/plugin.js"></script>
+    <script src="../_shared/1cc66e6465f6/plugin/customcontrols/plugin.js"></script>
+
+
+    <script>
+        function extend() {
+            const target = {};
+            for (let i = 0; i < arguments.length; i++) {
+                const source = arguments[i];
+                for (const key in source) {
+                    if (source.hasOwnProperty(key)) {
+                        target[key] = source[key];
+                    }
+                }
+            }
+            return target;
+        }
+
+        function isLight(color) {
+            // normalize to rgb(a)
+            const optionEl = document.createElement("option");
+            optionEl.style.color = color;
+            const normalizedColor = optionEl.style.color;
+
+            const match = normalizedColor.match(/(\d+), (\d+), (\d+)/);
+            if (!match) return false;
+            const [, c_r, c_g, c_b] = match;
+
+            const brightness = ((c_r * 299) + (c_g * 587) + (c_b * 114)) / 1000;
+            return brightness > 155;
+        }
+
+        const bgColor = getComputedStyle(document.documentElement).getPropertyValue('--r-background-color').trim();
+
+        if (isLight(bgColor)) {
+            document.body.classList.add('has-light-background');
+        } else {
+            document.body.classList.add('has-dark-background');
+        }
+
+        // default options to init reveal.js
+        const defaultOptions = {
+            controls: true,
+            progress: true,
+            history: true,
+            center: true,
+            transition: 'default', // none/fade/slide/convex/concave/zoom
+            plugins: [
+                ObsidianMarkdown,
+                RevealHighlight,
+                RevealZoom,
+                RevealNotes,
+                RevealMath.KaTeX,
+                RevealMermaid,
+                RevealChart,
+                RevealCustomControls,
+            ],
+            allottedTime: "120",
+
+            katex: {
+                local: '../_shared/1cc66e6465f6/plugin/math/katex',
+                extensions: ["mhchem"],
+            },
+            markdown: {
+                gfm: true,
+            },
+            mermaid: {
+                theme: isLight(bgColor) ? 'default' : 'dark',
+            },
+            customcontrols: {
+                controls: [
+                    {
+                        id: 'toggle-overview',
+                        title: 'Toggle overview (O)',
+                        icon: '<i class="fa fa-th"></i>',
+                        action: 'Reveal.toggleOverview();'
+                    },
+                ]
+            },
+        };
+
+        if ( pageInIframe() ) {
+            defaultOptions.scrollActivationWidth = 5;
+        }
+
+        // options from URL query string
+        const queryOptions = Reveal().getQueryHash() || {};
+
+        const options = extend(defaultOptions, {"controls":true,"progress":true,"slideNumber":true,"center":false,"transition":"none","transitionSpeed":"default","width":960,"height":700,"margin":0.04,"hashOneBasedIndex":true}, queryOptions);
+    </script>
+
+    <script>
+      /**
+       * KaTeX Equation Numbering Note
+       *
+       * KaTeX maintains a global equation counter for \begin{equation} environments.
+       * When navigating between slides, reveal.js math plugin may re-render math, causing
+       * equation numbers to change randomly.
+       *
+       * Note: Regular $$ blocks don't have equation numbers - only \begin{equation} does.
+       *
+       * If you experience issues with equation numbers changing:
+       * Use manual \tag{} commands: \begin{equation}\tag{1} ... \end{equation}
+       */
+
+      Reveal.initialize(options);
+    </script>
+    <!-- created with Slides Extended reveal.html template -->
+</body>
+</html>
