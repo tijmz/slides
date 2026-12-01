@@ -167,6 +167,9 @@
 .reveal .kw-card { flex: 1; box-sizing: border-box; padding: 22px 22px 28px; border: 2px solid #d6d9e3; border-top: 8px solid #bc0031; border-radius: 12px; background: #fff; display: flex; flex-direction: column; gap: 22px; }
 .reveal .kw-top { display: flex; align-items: center; justify-content: space-between; }
 .reveal .kw-n { width: 46px; height: 46px; line-height: 46px; text-align: center; border-radius: 50%; background: #bc0031; color: #fff; font-size: 24px; font-weight: 700; }
+.reveal .kw-trigger { position: absolute; width: 0; height: 0; }
+.reveal .kw-card { transition: opacity .6s ease; }
+.reveal .kw-trigger.visible ~ .kw-card:nth-child(2), .reveal .kw-trigger.visible ~ .kw-card:nth-child(3) { opacity: .12; }
 .reveal .kw-ic { font-size: 40px; color: #bc0031; }
 .reveal .kw-ic i { color: #bc0031; }
 .reveal .kw-q { font-size: 28px; font-weight: 700; line-height: 1.25; color: #1a1a1a; }
@@ -303,6 +306,22 @@
 .reveal .cl3-s.u { background: #fff; color: #6b6b6b; border: 2px dashed #b8b8b8; box-shadow: none; }
 .reveal .cl3-c { font-size: 17px; color: #6b6b6b; margin-top: 6px; }
 
+/* Laat het gewenste leren leiden: categorisatie door docenten */
+.reveal .lg { align-self: stretch; width: 100%; display: grid; grid-template-columns: .7fr 1.1fr 1.1fr 1.1fr; gap: 16px; margin-top: 4px; }
+.reveal .lg-h { font-size: 20px; font-weight: 700; padding-bottom: 5px; margin-bottom: 10px; border-bottom: 4px solid #d6d9e3; }
+.reveal .lg-n { box-sizing: border-box; padding: 6px 10px; margin-bottom: 7px; border: 2px solid #d6d9e3; border-radius: 10px; background: #fff; font-size: 13px; line-height: 1.2; }
+.reveal .lg-n.e { border-style: dashed; color: #8a8a8a; background: transparent; }
+.reveal .lg-sub { margin: 12px 0 5px; font-size: 13px; font-weight: 700; color: #6b6b6b; }
+.reveal .lg-src { margin-top: 6px; font-size: 13px; color: #6b6b6b; }
+
+/* Overzicht van de grove onderwerpen voor deelnemers */
+.reveal .ag { align-self: stretch; width: 100%; display: flex; flex-direction: column; gap: 10px; margin-top: 4px; }
+.reveal .ag-r { display: flex; align-items: center; gap: 20px; padding: 8px 20px; border: 2px solid #d6d9e3; border-radius: 14px; background: #fff; }
+.reveal .ag-n { flex: none; width: 42px; height: 42px; line-height: 42px; border-radius: 50%; background: #bc0031; color: #fff; font-size: 23px; font-weight: 700; text-align: center; }
+.reveal .ag-t { font-size: 24px; font-weight: 700; line-height: 1.15; }
+.reveal .ag-d { font-size: 18px; color: #6b6b6b; line-height: 1.2; margin-top: 3px; }
+.reveal .ag-pz { padding: 5px 0; border-radius: 10px; border: 2px dashed #b8b8b8; background: repeating-linear-gradient(135deg, #f1f1f1 0, #f1f1f1 5px, #dcdcdc 5px, #dcdcdc 10px); color: #6b6b6b; font-size: 18px; font-weight: 700; text-align: center; }
+
 /* Reviewing the ILOs: text beside a schematic matrix */
 .reveal .review { display: flex; align-items: flex-start; gap: 36px; align-self: stretch; width: 100%; margin-top: 10px; }
 .reveal .review-text { flex: 0 0 330px; font-size: 0.9em; }
@@ -378,7 +397,7 @@
 ---?
 " data-separator-vertical="?
 --?
-" data-separator-notes="note:" data-markdown><script type="text/template"><!-- .slide: class="top-title plan-slide drop" template="" -->
+" data-separator-notes="note:" data-markdown><script type="text/template"><!-- .slide: class="top-title plan-slide drop" data-visibility="hidden" template="" -->
 <div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: start; justify-content: center" absolute="true">
 
 # Structuur
@@ -390,6 +409,22 @@
 <div class="ov-g pz-g" style="left:41.86%;width:5.814%"><div class="ov-name nw"></div><div class="ov-bar"><div class="ov-seg pz" style="flex:5"><i class="fas fa-mug-hot"></i>5′</div></div><div class="ov-sub pzl">Pauze</div></div>
 <div class="ov-g" style="left:47.674%;width:34.884%"><div class="ov-name">Leerproces in kaart</div><div class="ov-bar"><div class="ov-seg pl" style="flex:5">5′</div><div class="ov-seg ex" style="flex:15">15′</div><div class="ov-seg ex" style="flex:10">10′</div></div><div class="ov-sub">vakleerdoelen, fasen en de rol van GenAI</div></div>
 <div class="ov-g" style="left:82.558%;width:17.442%"><div class="ov-name">Werkvormen</div><div class="ov-bar"><div class="ov-seg pl" style="flex:5">5′</div><div class="ov-seg ex" style="flex:8">8′</div><div class="ov-seg pl" style="flex:2">2′</div></div><div class="ov-sub">bewijs, werkvorm en afsluiting</div></div>
+</div>
+</div></script></section><section data-separator="?
+---?
+" data-separator-vertical="?
+--?
+" data-separator-notes="note:" data-markdown><script type="text/template"><!-- .slide: class="top-title ag-slide drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: start; justify-content: center" absolute="true">
+
+# Overzicht
+
+<div class="ag">
+<div class="ag-r"><span class="ag-n">1</span><div><div class="ag-t">Visie op GenAI als leermiddel</div><div class="ag-d">Drie kwesties, redenen voor en tegen en een gezamenlijke visie</div></div></div>
+<div class="ag-r"><span class="ag-n">2</span><div><div class="ag-t">Didactiek</div><div class="ag-d">Cognitive load theory en didactische tips voor GenAI-gebruik</div></div></div>
+<div class="ag-pz">Pauze</div>
+<div class="ag-r"><span class="ag-n">3</span><div><div class="ag-t">Leerproces in kaart</div><div class="ag-d">Vakleerdoelen, de fasen van <i>Project 1</i> en de rol van GenAI daarin</div></div></div>
+<div class="ag-r"><span class="ag-n">4</span><div><div class="ag-t">Werkvormen</div><div class="ag-d">Wat onderzoek zegt over het hoe, een eigen werkvorm bedenken en afsluiting</div></div></div>
 </div>
 </div></script></section><section data-separator="?
 ---?
@@ -412,6 +447,7 @@
 # Drie kwesties
 
 <div class="kw">
+<div class="fragment kw-trigger"></div>
 <div class="kw-card"><div class="kw-top"><span class="kw-n">1</span><span class="kw-ic"><i class="fas fa-bullseye"></i></span></div><div class="kw-q">Willen we <b>GenAI-specifieke leerlijndoelen</b>?</div></div>
 <div class="kw-card"><div class="kw-top"><span class="kw-n">2</span><span class="kw-ic"><i class="fas fa-clipboard-check"></i></span></div><div class="kw-q">Willen we het <b>toetsprogramma</b> aanpassen aan GenAI?</div></div>
 <div class="kw-card"><div class="kw-top"><span class="kw-n">3</span><span class="kw-ic"><i class="fas fa-book-open-reader"></i></span></div><div class="kw-q">Willen we GenAI inzetten als <b>leermiddel</b>?</div></div>
@@ -495,7 +531,7 @@
 
 # Didactische tips bij GenAI-gebruik
 
-- Kijk waar het leren zit in Project 1: op die plekken wil je studenten betrokken en actief bezig zien
+- Kijk waar het leren zit in *Project 1*: op die plekken wil je studenten betrokken en actief bezig zien
 - Open het gesprek: in voortgangsgesprekken of werkgroepen kan ruimte zijn om het daadwerkelijke GenAI-gebruik te bespreken
 - Als je het GenAI-gebruik zelf wil structureren, gebruik dan artefacten/persona's en/of leeractiviteiten met toezicht
 </div></script></section><section data-separator="?
@@ -530,21 +566,21 @@ De student...
 " data-separator-notes="note:" data-markdown><script type="text/template"><!-- .slide: class="top-title phases-slide drop" template="" -->
 <div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: start; justify-content: center" absolute="true">
 
-# Fasen van *Project 1*
+# *Project 1*
 
 <div class="phases">
 <div class="fragment ph-trigger"></div>
-<svg class="ph-ring" viewBox="0 0 884 390"><ellipse cx="442" cy="190" rx="345" ry="150" fill="none" stroke="#d6d9e3" stroke-width="4"></ellipse><polygon points="-10,-8 10,0 -10,8" fill="#bc0031" transform="translate(554.3 48.2) rotate(8.5)"></polygon><polygon points="-10,-8 10,0 -10,8" fill="#bc0031" transform="translate(746.6 119.6) rotate(39.3)"></polygon><polygon points="-10,-8 10,0 -10,8" fill="#bc0031" transform="translate(782.8 213.5) rotate(110.0)"></polygon><polygon points="-10,-8 10,0 -10,8" fill="#bc0031" transform="translate(649.6 309.8) rotate(161.9)"></polygon><polygon points="-10,-8 10,0 -10,8" fill="#bc0031" transform="translate(442.0 340.0) rotate(180.0)"></polygon><polygon points="-10,-8 10,0 -10,8" fill="#bc0031" transform="translate(234.4 309.8) rotate(-161.9)"></polygon><polygon points="-10,-8 10,0 -10,8" fill="#bc0031" transform="translate(101.2 213.5) rotate(-110.0)"></polygon><polygon points="-10,-8 10,0 -10,8" fill="#bc0031" transform="translate(137.4 119.6) rotate(-39.3)"></polygon><polygon points="-10,-8 10,0 -10,8" fill="#bc0031" transform="translate(329.7 48.2) rotate(-8.5)"></polygon></svg>
+<svg class="ph-ring" viewBox="0 0 884 390"><ellipse cx="442" cy="190" rx="340" ry="170" fill="none" stroke="#d6d9e3" stroke-width="4"></ellipse><polygon points="-10,-8 10,0 -10,8" fill="#bc0031" transform="translate(558.3 30.3) rotate(10.3)"></polygon><polygon points="-10,-8 10,0 -10,8" fill="#bc0031" transform="translate(736.4 105.0) rotate(40.9)"></polygon><polygon points="-10,-8 10,0 -10,8" fill="#bc0031" transform="translate(776.8 219.5) rotate(109.4)"></polygon><polygon points="-10,-8 10,0 -10,8" fill="#bc0031" transform="translate(660.5 320.2) rotate(157.2)"></polygon><polygon points="-10,-8 10,0 -10,8" fill="#bc0031" transform="translate(442.0 360.0) rotate(180.0)"></polygon><polygon points="-10,-8 10,0 -10,8" fill="#bc0031" transform="translate(223.5 320.2) rotate(-157.2)"></polygon><polygon points="-10,-8 10,0 -10,8" fill="#bc0031" transform="translate(107.2 219.5) rotate(-109.4)"></polygon><polygon points="-10,-8 10,0 -10,8" fill="#bc0031" transform="translate(147.6 105.0) rotate(-40.9)"></polygon><polygon points="-10,-8 10,0 -10,8" fill="#bc0031" transform="translate(325.7 30.3) rotate(-10.3)"></polygon></svg>
 <div class="ph-line"></div>
-<div class="ph up" style="--cx:442px;--cy:40px;--lx:82px;--i:0"><div class="ph-card"><span class="ph-n">1</span>Litera&shy;tuur&shy;verkenning / onderwerp</div></div>
-<div class="ph dn" style="--cx:664px;--cy:75px;--lx:172px;--i:1"><div class="ph-card"><span class="ph-n">2</span>Opzet onderzoeks&shy;voorstel</div></div>
-<div class="ph up" style="--cx:782px;--cy:164px;--lx:262px;--i:2"><div class="ph-card"><span class="ph-n">3</span>Onderzoeks&shy;voorstel</div></div>
-<div class="ph dn" style="--cx:741px;--cy:265px;--lx:352px;--i:3"><div class="ph-card"><span class="ph-n">4</span>Data&shy;verzamelings&shy;plan en bijlages</div></div>
-<div class="ph up" style="--cx:560px;--cy:331px;--lx:442px;--i:4"><div class="ph-card"><span class="ph-n">5</span>Expert&shy;interview / reflectie samenwerking</div></div>
-<div class="ph dn" style="--cx:324px;--cy:331px;--lx:532px;--i:5"><div class="ph-card"><span class="ph-n">6</span>Eerste versie onderzoeks&shy;verslag</div></div>
-<div class="ph up" style="--cx:143px;--cy:265px;--lx:622px;--i:6"><div class="ph-card"><span class="ph-n">7</span>Peer-feedback op eerste versie / reactie op peer-feedback</div></div>
-<div class="ph dn" style="--cx:102px;--cy:164px;--lx:712px;--i:7"><div class="ph-card"><span class="ph-n">8</span>Eind&shy;presentatie</div></div>
-<div class="ph up" style="--cx:220px;--cy:75px;--lx:802px;--i:8"><div class="ph-card"><span class="ph-n">9</span>Onderzoeks&shy;verslag</div></div>
+<div class="ph up" style="--cx:442px;--cy:20px;--lx:82px;--i:0"><div class="ph-card"><span class="ph-n">1</span>Litera&shy;tuur&shy;verkenning / onderwerp</div></div>
+<div class="ph dn" style="--cx:661px;--cy:60px;--lx:172px;--i:1"><div class="ph-card"><span class="ph-n">2</span>Opzet onderzoeks&shy;voorstel</div></div>
+<div class="ph up" style="--cx:777px;--cy:160px;--lx:262px;--i:2"><div class="ph-card"><span class="ph-n">3</span>Onderzoeks&shy;voorstel</div></div>
+<div class="ph dn" style="--cx:736px;--cy:275px;--lx:352px;--i:3"><div class="ph-card"><span class="ph-n">4</span>Data&shy;verzamelings&shy;plan en bijlages</div></div>
+<div class="ph up" style="--cx:558px;--cy:350px;--lx:442px;--i:4"><div class="ph-card"><span class="ph-n">5</span>Expert&shy;interview / reflectie samenwerking</div></div>
+<div class="ph dn" style="--cx:326px;--cy:350px;--lx:532px;--i:5"><div class="ph-card"><span class="ph-n">6</span>Eerste versie onderzoeks&shy;verslag</div></div>
+<div class="ph up" style="--cx:148px;--cy:275px;--lx:622px;--i:6"><div class="ph-card"><span class="ph-n">7</span>Peer-feedback op eerste versie / reactie op peer-feedback</div></div>
+<div class="ph dn" style="--cx:107px;--cy:160px;--lx:712px;--i:7"><div class="ph-card"><span class="ph-n">8</span>Eind&shy;presentatie</div></div>
+<div class="ph up" style="--cx:223px;--cy:60px;--lx:802px;--i:8"><div class="ph-card"><span class="ph-n">9</span>Onderzoeks&shy;verslag</div></div>
 </div>
 </div></script></section><section data-separator="?
 ---?
@@ -552,6 +588,8 @@ De student...
 --?
 " data-separator-notes="note:" data-markdown><script type="text/template"><!-- .slide: class="fasen-ex drop" template="" -->
 <div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: start; justify-content: center" absolute="true">
+
+# Het leerproces analyseren
 
 <split even gap="3">
 
@@ -580,10 +618,13 @@ De student...
 " data-separator-notes="note:" data-markdown><script type="text/template"><!-- .slide: class="drop" template="" -->
 <div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: start; justify-content: center" absolute="true">
 
->[!example] De rol van GenAI<span class="ex-time"><i class="fas fa-clock"></i> 10 min</span>
+# De rol van GenAI
+
+>[!example] Wat kan GenAI bijdragen?<span class="ex-time"><i class="fas fa-clock"></i> 10 min</span>
 >Bespreek in koppels:
 > 1. Waar zou GenAI een behulpzame rol kunnen spelen _zonder_ de leermomenten te beinvloeden?
 > 2. Waar zou GenAI de leermomenten kunnen verdiepen/versterken?
+> 3. Zijn jullie akkoord met zulk gebruik?
 </div></script></section><section data-separator="?
 ---?
 " data-separator-vertical="?
@@ -609,11 +650,27 @@ De student...
 ---?
 " data-separator-vertical="?
 --?
+" data-separator-notes="note:" data-markdown><script type="text/template"><!-- .slide: class="top-title lg-slide drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: start; justify-content: center" absolute="true">
+
+# Laat het gewenste leren leiden
+
+<div class="lg">
+<div class="lg-c"><div class="lg-h" style="border-color:#3a3a3a">Gewenst</div><div class="lg-n e">Nog niets genoemd</div></div>
+<div class="lg-c"><div class="lg-h" style="border-color:#8a8a8a">Acceptabel</div><div class="lg-n">Spellingcheck</div><div class="lg-n">Literatuurlijst</div><div class="lg-n">Data-analyse en zoekmachine bij afstudeerwerk. Begrijpen studenten nog wat ze doen?</div><div class="lg-n">Een soort Google Scholar to the max</div><div class="lg-sub">Afhankelijk van context</div><div class="lg-n">Meest gebruikte theorieën en auteurs naar boven halen en vergelijken: hangt af van de plek in het curriculum</div></div>
+<div class="lg-c"><div class="lg-h" style="border-color:#bc0031">Niet gewenst</div><div class="lg-n">Bulletpointlijstjes in plaats van uitgeschreven tekst</div><div class="lg-n">Meeste AI-gebruik in mijn vakken ongewenst (didactisch en ethisch), maar ik zie het weinig</div><div class="lg-n">Student gebruikte duidelijk AI voor huiswerk bij argumentenopdracht; het huiswerk wordt niet beoordeeld</div></div>
+<div class="lg-c"><div class="lg-h" style="border-color:#b8b8b8">Ik weet het niet</div><div class="lg-n">Tekst schrijven / laten verbeteren</div><div class="lg-n">Vragen aan AI stellen i.p.v. docent</div><div class="lg-n">Studenten die expres typfouten in hun tekst zetten</div><div class="lg-n">Studenten die kritisch zijn op gegenereerde tekst</div><div class="lg-n">Docent suggereert AI te gebruiken: sommige studenten zijn daar teleurgesteld over</div><div class="lg-n">Misschien ben ik naïef, maar het valt mij op hoeveel tekst duidelijk niet gegenereerd is</div></div>
+</div>
+<div class="lg-src">Brainstorm docentenbijeenkomst, 16 november 2026</div>
+</div></script></section><section data-separator="?
+---?
+" data-separator-vertical="?
+--?
 " data-separator-notes="note:" data-markdown><script type="text/template"><!-- .slide: class="drop" template="" -->
 <div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: start; justify-content: center" absolute="true">
 
 >[!example]Bedenk een werkvorm<span class="ex-time"><i class="fas fa-clock"></i>8 min</span>
->Werk in koppels en pitch een werkvorm om
+>Werk in koppels en pitch een werkvorm om:
 > - GenAI in te zetten ter versterking van een leerproces in *Project 1* of
 > - Kritisch te reflecteren op GenAI-gebruik
 </div></script></section><section data-separator="?
@@ -626,6 +683,7 @@ De student...
 # Wat neem je mee naar huis?
 
 - Welk idee voor een werkvorm zou je verder willen uitwerken?
+- Wat heb je hiervoor nodig (bijvoorbeeld persona's, opdrachten, andere materialen)?
 - Hoe kun je een open gesprek met studenten over GenAI-gebruik blijven voeren?
 - Hoe maak je duidelijk welk GenAI-gebruik wel of niet wenselijk is?
 </div></script></section><section data-separator="?
