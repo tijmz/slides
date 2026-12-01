@@ -322,6 +322,36 @@
 .reveal .ag-d { font-size: 18px; color: #6b6b6b; line-height: 1.2; margin-top: 3px; }
 .reveal .ag-pz { padding: 5px 0; border-radius: 10px; border: 2px dashed #b8b8b8; background: repeating-linear-gradient(135deg, #f1f1f1 0, #f1f1f1 5px, #dcdcdc 5px, #dcdcdc 10px); color: #6b6b6b; font-size: 18px; font-weight: 700; text-align: center; }
 
+/* Willen we GenAI in Project 1: redenen voor en tegen, en redenen met plussen */
+.reveal .jn { align-self: stretch; width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 4px; }
+.reveal .jn-h { display: flex; align-items: baseline; justify-content: space-between; padding: 7px 16px; border-radius: 12px; color: #fff; margin-bottom: 8px; }
+.reveal .jn-h b { font-size: 28px; line-height: 1.1; }
+.reveal .jn-h span { font-size: 18px; }
+.reveal .jn-c.ja .jn-h { background: #3a3a3a; }
+.reveal .jn-c.nee .jn-h { background: #bc0031; }
+.reveal .jn-n { box-sizing: border-box; padding: 2px 12px; margin-bottom: 4px; border: 2px solid #d6d9e3; border-radius: 8px; background: #fff; font-size: 15px; line-height: 1.25; white-space: nowrap; overflow: hidden; }
+.reveal .jp-r { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 58px; box-sizing: border-box; padding: 6px 12px; margin-bottom: 8px; border: 2px solid #d6d9e3; border-radius: 10px; background: #fff; }
+.reveal .jp-t { font-size: 16px; line-height: 1.2; }
+.reveal .jp-p { display: flex; gap: 5px; flex: none; }
+.reveal .jp-p i { display: block; width: 26px; height: 26px; line-height: 24px; border-radius: 50%; color: #fff; font-style: normal; font-size: 20px; font-weight: 700; text-align: center; }
+.reveal .jp-c.ja .jp-p i { background: #3a3a3a; }
+.reveal .jp-c.nee .jp-p i { background: #bc0031; }
+
+.reveal .vc { display: grid; grid-template-columns: repeat(12, 1fr); gap: 14px; margin-top: 4px; width: 100%; align-self: stretch; }
+.reveal .vc-l { grid-column: 1 / -1; font-size: 15px; letter-spacing: .08em; text-transform: uppercase; color: #8a8a8a; margin-top: 6px; }
+.reveal .vc-k { grid-column: span 4; box-sizing: border-box; padding: 12px 16px 14px; border: 2px solid #d6d9e3; border-radius: 14px; background: #fff; }
+.reveal .vc-w { grid-column: span 3; box-sizing: border-box; padding: 12px 16px 14px; border: 2px solid #d6d9e3; border-radius: 14px; background: #fff; }
+.reveal .vc-t { display: block; color: #bc0031; font-weight: 700; font-size: 20px; line-height: 1.2; margin-bottom: 6px; }
+.reveal .vc-x { display: block; font-size: 16px; line-height: 1.3; }
+.reveal section.thanks .thx-grid { gap: 48px; margin-top: 10px; align-items: stretch; }
+.reveal section.thanks .thx-list { display: flex; flex-direction: column; }
+.reveal section.thanks .thx-row { flex: 1; flex-direction: column; justify-content: center; align-items: flex-start; gap: 4px; padding: 12px 0; }
+.reveal section.thanks .thx-name { font-size: 1.4em; }
+.reveal section.thanks .thx-role { font-size: 0.5em; margin-top: 2px; }
+.reveal section.thanks .thx-link { font-size: 0.85em; margin-top: 4px; }
+.reveal section.thanks .thx-qr { align-self: center; width: 250px; }
+.reveal section.thanks .thx-qr img { width: 240px; height: 240px; margin-bottom: 14px; }
+.reveal section.thanks .thx-qr p { font-size: 0.55em; }
 /* Reviewing the ILOs: text beside a schematic matrix */
 .reveal .review { display: flex; align-items: flex-start; gap: 36px; align-self: stretch; width: 100%; margin-top: 10px; }
 .reveal .review-text { flex: 0 0 330px; font-size: 0.9em; }
@@ -653,7 +683,7 @@ De student...
 " data-separator-notes="note:" data-markdown><script type="text/template"><!-- .slide: class="top-title lg-slide drop" template="" -->
 <div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: start; justify-content: center" absolute="true">
 
-# Laat het gewenste leren leiden
+# Maak het gewenste leren leidend
 
 <div class="lg">
 <div class="lg-c"><div class="lg-h" style="border-color:#3a3a3a">Gewenst</div><div class="lg-n e">Nog niets genoemd</div></div>
@@ -709,6 +739,52 @@ De student...
 Scan for the slides
 
 </div>
+</div>
+</div></script></section><section data-separator="?
+---?
+" data-separator-vertical="?
+--?
+" data-separator-notes="note:" data-markdown><script type="text/template"><!-- .slide: class="top-title jn-slide drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: start; justify-content: center" absolute="true">
+
+# Willen we GenAI in *Project 1*?
+
+<div class="jn">
+<div class="jn-c ja"><div class="jn-h"><b>JA</b><span>3 stemmen</span></div><div class="jn-n">Efficiënt leren door snelle feedback</div><div class="jn-n">“Dom” werk overnemen (reflectie op output)</div><div class="jn-n">Veel oefenen met kritisch denken</div><div class="jn-n">Samen leren over GenAI</div><div class="jn-n">Reflectie op je werk krijgen (sparren)</div><div class="jn-n">Wat ons niet lukt</div><div class="jn-n">Open gesprek over GenAI</div><div class="jn-n">Voorbereiden op de arbeidsmarkt</div><div class="jn-n">Onderzoek kunnen versnellen</div><div class="jn-n">Omdat het er is</div><div class="jn-n">Snel andere perspectieven inbrengen</div></div>
+<div class="jn-c nee"><div class="jn-h"><b>NEE</b><span>2 stemmen</span></div><div class="jn-n">Maakt thema’s algemeen en oppervlakkig</div><div class="jn-n">Minder ruimte voor eigen creativiteit en ervaring</div><div class="jn-n">Studenten en docenten willen het niet gebruiken</div><div class="jn-n">Wat is je diploma nog waard?</div><div class="jn-n">Relatie docent–student moet blijven</div><div class="jn-n">Vermindert samenwerking (iedereen op eigen scherm)</div><div class="jn-n">Minder contact met experts (AI vervangt persoon)</div><div class="jn-n">Studenten moeten kritisch leren denken</div><div class="jn-n">Kost veel energie, datacentercapaciteit</div><div class="jn-n">Maakt omzeilen van het leerproces makkelijker</div><div class="jn-n">Geen “altijd belangrijke” vaardigheden meer: lezen, schrijven</div><div class="jn-n">Tech bros</div></div>
+</div>
+</div></script></section><section data-separator="?
+---?
+" data-separator-vertical="?
+--?
+" data-separator-notes="note:" data-markdown><script type="text/template"><!-- .slide: class="top-title jn-slide drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: start; justify-content: center" absolute="true">
+
+# Belangrijkste redenen
+
+<div class="jn">
+<div class="jn-c jp-c ja"><div class="jn-h"><b>JA</b><span>6 plussen</span></div><div class="jp-r"><div class="jp-t">Open gesprek over GenAI</div><div class="jp-p"><i>+</i><i>+</i></div></div><div class="jp-r"><div class="jp-t">“Dom” werk overnemen (reflectie op output)</div><div class="jp-p"><i>+</i></div></div><div class="jp-r"><div class="jp-t">Veel oefenen met kritisch denken</div><div class="jp-p"><i>+</i></div></div><div class="jp-r"><div class="jp-t">Reflectie op je werk krijgen (sparren)</div><div class="jp-p"><i>+</i></div></div><div class="jp-r"><div class="jp-t">Voorbereiden op de arbeidsmarkt</div><div class="jp-p"><i>+</i></div></div></div>
+<div class="jn-c jp-c nee"><div class="jn-h"><b>NEE</b><span>10 plussen</span></div><div class="jp-r"><div class="jp-t">Maakt omzeilen van het leerproces makkelijker</div><div class="jp-p"><i>+</i><i>+</i><i>+</i></div></div><div class="jp-r"><div class="jp-t">Minder ruimte voor eigen creativiteit en ervaring</div><div class="jp-p"><i>+</i><i>+</i></div></div><div class="jp-r"><div class="jp-t">Vermindert samenwerking (iedereen op eigen scherm)</div><div class="jp-p"><i>+</i><i>+</i></div></div><div class="jp-r"><div class="jp-t">Kost veel energie, datacentercapaciteit</div><div class="jp-p"><i>+</i><i>+</i></div></div><div class="jp-r"><div class="jp-t">Geen “altijd belangrijke” vaardigheden meer</div><div class="jp-p"><i>+</i></div></div></div>
+</div>
+</div></script></section><section data-separator="?
+---?
+" data-separator-vertical="?
+--?
+" data-separator-notes="note:" data-markdown><script type="text/template"><!-- .slide: class="top-title jn-slide drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: start; justify-content: center" absolute="true">
+
+# Voorlopige conclusie
+
+<div class="vc">
+<div class="vc-l">Kansen</div>
+<div class="vc-k"><span class="vc-t">Voorbereiden op de arbeidsmarkt</span><span class="vc-x">Studenten leren werken met GenAI.</span></div>
+<div class="vc-k"><span class="vc-t">Verdieping in het werk</span><span class="vc-x">GenAI kan het leerproces ondersteunen.</span></div>
+<div class="vc-k"><span class="vc-t">Open gesprek</span><span class="vc-x">Met studenten over (gewenst) GenAI-gebruik.</span></div>
+<div class="vc-l">Waarborgen bij iedere inzet</div>
+<div class="vc-w"><span class="vc-t">Leerproces niet omzeilen</span><span class="vc-x">Anders missen studenten verdieping en kritische reflectie.</span></div>
+<div class="vc-w"><span class="vc-t">Creativiteit</span><span class="vc-x">Stimuleren via het onderwijsontwerp.</span></div>
+<div class="vc-w"><span class="vc-t">Samenwerking</span><span class="vc-x">Met medestudenten, docenten en experts stimuleren.</span></div>
+<div class="vc-w"><span class="vc-t">Milieu-impact</span><span class="vc-x">Zichtbaar maken en zo klein mogelijk houden.</span></div>
 </div>
 </div></script></section><section data-separator="?
 ---?
