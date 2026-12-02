@@ -45,7 +45,7 @@ node scripts/add-deck.mjs --check     # verify structure and references
 ```yaml
 tags:
   - slides
-  - topic/assessment    # genai, assessment, curriculum, learning (one or two)
+  - topic/assessment    # genai, assessment, assurance, curriculum, learning (one or two)
   - type/workshop       # talk, lecture, workshop, meeting (exactly one)
   - project/vlt         # optional: vlt, an
 ```

@@ -14,7 +14,7 @@ export const FACETS = [
     key: 'topic',
     label: 'Topic',
     max: 2,
-    values: { genai: 'GenAI', assessment: 'Assessment', curriculum: 'Curriculum', learning: 'Learning' },
+    values: { genai: 'GenAI', assessment: 'Assessment', assurance: 'Assurance', curriculum: 'Curriculum', learning: 'Learning' },
   },
   {
     key: 'type',
