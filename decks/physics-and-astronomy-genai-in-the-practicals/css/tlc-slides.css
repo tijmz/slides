@@ -326,6 +326,9 @@ html.vlt-title .reveal::after, .reveal.vlt-title::after {
 /* Appendix worksheet PDF */
 .ws-slide .ws-pdf {position:absolute; left:170px; top:165px; width:620px; height:505px;}
 .ws-slide .ws-pdf iframe {width:100%; height:100%; border:2px solid #d6d9e3; border-radius:10px; background:#fff;}
+/* Download button beside the embedded PDF (its own toolbar is hidden) */
+.reveal .ws-slide a.pdf-download {position:absolute; left:806px; top:165px; width:150px; box-sizing:border-box; display:flex; align-items:center; justify-content:center; gap:8px; padding:11px 8px; background:#742167; color:#fff; border-radius:8px; font-size:15px; font-weight:700; line-height:1.2; white-space:nowrap; text-decoration:none; z-index:5;}
+.reveal .ws-slide a.pdf-download:hover {background:#561849; color:#fff;}
 
 /* Consideration chips inside an exercise callout: one row, indented to the bullet text */
 .reveal .callout .ex-chips {display:flex; flex-wrap:wrap; gap:8px; margin:2px 0 6px 22px; font-size:0.68em; text-align:left;}
